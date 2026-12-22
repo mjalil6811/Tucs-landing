@@ -35,10 +35,10 @@ export default function Cities({ t }: { t: Dictionary["cities"] }) {
             </p>
 
             <a
-              href={contactHref("operar_ciudad")}
+              href={contactHref("city")}
               onClick={(e) => {
                 trackEvent("cta_operar_ciudad", { location: "cities" });
-                goToContact(e, "operar_ciudad");
+                goToContact(e, "city");
               }}
               className="btn-volt mt-8 w-full sm:w-auto"
             >

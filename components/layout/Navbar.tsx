@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import { brand } from "@/lib/brand";
-import { homeAnchor, localePath, locales, type Dictionary, type Locale } from "@/lib/i18n";
+import { localePath, locales, type Dictionary, type Locale } from "@/lib/i18n";
 import { trackEvent } from "@/lib/analytics";
 import { GlobeIcon } from "@/components/ui/Icons";
 
@@ -25,7 +25,15 @@ export default function Navbar({ locale, t }: { locale: Locale; t: Dictionary["n
   const pathname = usePathname();
 
   const otherLocale = locales.find((l) => l !== locale) ?? locale;
-  const switchHref = localePath(otherLocale, basePath(pathname));
+  const current = basePath(pathname);
+  const switchHref = localePath(otherLocale, current);
+
+  // En /socios el menú apunta a las secciones de esa página; en el resto, a la home.
+  const onPartners = current === "/socios";
+  const links = onPartners ? t.partnerLinks : t.links;
+  const anchorBase = localePath(locale, onPartners ? "/socios" : "/");
+  const anchor = (id: string) => `${anchorBase}#${id}`;
+  const cta = onPartners ? t.partnerCta : t.cta;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -75,15 +83,15 @@ export default function Navbar({ locale, t }: { locale: Locale; t: Dictionary["n
       }`}
     >
       <nav className="container-evotuc flex h-16 items-center justify-between gap-4" aria-label={t.mainLabel}>
-        <a href={homeAnchor(locale, "inicio")} aria-label={`${t.home} · ${brand.name}`}>
+        <a href={`${localePath(locale, "/")}#inicio`} aria-label={`${t.home} · ${brand.name}`}>
           <Logo />
         </a>
 
         <ul className="hidden items-center gap-6 lg:flex xl:gap-7">
-          {t.links.map((link) => (
+          {links.map((link) => (
             <li key={link.anchor}>
               <a
-                href={homeAnchor(locale, link.anchor)}
+                href={anchor(link.anchor)}
                 className="text-sm font-medium text-ink/80 transition-colors hover:text-primary"
               >
                 {link.label}
@@ -97,11 +105,11 @@ export default function Navbar({ locale, t }: { locale: Locale; t: Dictionary["n
             "inline-flex h-10 items-center gap-1.5 rounded-xl border border-ink/15 px-3 font-mono text-xs font-bold text-ink/80 transition-colors hover:border-primary hover:text-primary",
           )}
           <a
-            href={homeAnchor(locale, "contacto")}
+            href={anchor("contacto")}
             onClick={() => trackEvent("cta_cotizar", { location: "navbar" })}
             className="hidden btn-volt px-5 py-2.5 text-sm sm:inline-flex"
           >
-            {t.cta}
+            {cta}
           </a>
 
           {/* Toggle mobile */}
@@ -141,10 +149,10 @@ export default function Navbar({ locale, t }: { locale: Locale; t: Dictionary["n
         hidden={!open}
       >
         <ul className="container-evotuc flex flex-col gap-1 py-3">
-          {t.links.map((link) => (
+          {links.map((link) => (
             <li key={link.anchor}>
               <a
-                href={homeAnchor(locale, link.anchor)}
+                href={anchor(link.anchor)}
                 onClick={() => setOpen(false)}
                 className="block rounded-xl px-3 py-3 text-base font-medium text-ink/85 hover:bg-ink/5"
               >
@@ -154,14 +162,14 @@ export default function Navbar({ locale, t }: { locale: Locale; t: Dictionary["n
           ))}
           <li className="px-1 pt-2">
             <a
-              href={homeAnchor(locale, "contacto")}
+              href={anchor("contacto")}
               onClick={() => {
                 setOpen(false);
                 trackEvent("cta_cotizar", { location: "navbar_mobile" });
               }}
               className="btn-volt w-full"
             >
-              {t.cta}
+              {cta}
             </a>
           </li>
         </ul>

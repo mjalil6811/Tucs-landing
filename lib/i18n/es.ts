@@ -11,7 +11,7 @@ export const es = {
   meta: {
     title: "{brand} · Movilidad eléctrica sustentable para personas, paquetes y carga",
     description:
-      "Importamos y comercializamos vehículos 100% eléctricos para pasajeros, delivery y carga. Cero emisiones, menor costo por kilómetro y un modelo para que el vehículo sea tuyo. Aliado de GOU.",
+      "Importamos y comercializamos vehículos 100% eléctricos para pasajeros, delivery y carga. Cero emisiones, menor costo por kilómetro y un modelo para que el vehículo sea tuyo.",
     keywords: [
       "triciclo eléctrico",
       "movilidad eléctrica Argentina",
@@ -23,19 +23,24 @@ export const es = {
     og: {
       alt: "{brand} · Movilidad eléctrica para pasajeros, delivery y carga",
       lines: ["Movilidad eléctrica para", "trasladar, repartir y trabajar."],
-      footer: "Importador oficial · Aliado de {partner} · 100% eléctrico",
+      footer: "Importador oficial · 100% eléctrico",
     },
   },
 
   nav: {
     links: [
       { label: "Casos de uso", anchor: "casos-de-uso" },
-      { label: "Invertí", anchor: "invertir" },
       { label: "Modelos", anchor: "el-vehiculo" },
-      { label: "Para ciudades", anchor: "para-ciudades" },
       { label: "Preguntas", anchor: "faq" },
     ],
     cta: "Cotizar",
+    /** Menú de la landing de socios (/socios): anclas de esa página. */
+    partnerLinks: [
+      { label: "Modelos de socio", anchor: "invertir" },
+      { label: "Ciudades", anchor: "para-ciudades" },
+      { label: "Contacto", anchor: "contacto" },
+    ],
+    partnerCta: "Sumate",
     home: "Inicio",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
@@ -47,7 +52,7 @@ export const es = {
   trustChips: ["100% eléctrico", "Certificación UN38.3", "Garantía y repuestos en el país"],
 
   hero: {
-    eyebrow: "IMPORTADOR OFICIAL · ALIADO DE",
+    eyebrow: "IMPORTADOR OFICIAL · 100% ELÉCTRICO",
     titleStart: "Movilidad eléctrica para trasladar, repartir y trabajar",
     titleHighlight: "sin contaminar.",
     subtitle:
@@ -72,8 +77,8 @@ export const es = {
       {
         id: "pasajeros",
         title: "Pasajeros (B2C)",
-        copy: "Sumate como conductor y volvete dueño de tu unidad y de tu tiempo, en alianza con GOU.",
-        cta: "Quiero ser dueño",
+        copy: "Comprá tu unidad para llevar pasajeros: 3 asientos, hasta 160 km por carga y sin gastar en nafta.",
+        cta: "Quiero mi unidad",
         alt: "Triciclo eléctrico de pasajeros",
       },
       {
@@ -100,8 +105,8 @@ export const es = {
       {
         id: "ciudades",
         title: "Ciudades y operadores",
-        copy: "Abrí una ciudad con un modelo ya probado, junto a GOU.",
-        cta: "Operar en mi ciudad",
+        copy: "Unidades para municipios y operadores de transporte: servicio urbano eléctrico, silencioso y sin emisiones.",
+        cta: "Cotizar para mi ciudad",
         alt: "Triciclo eléctrico EVO-Pasajeros para operación en ciudades",
       },
       {
@@ -389,7 +394,6 @@ export const es = {
       vehiculos: "Comprar vehículos",
       flota: "Flota",
       delivery: "Delivery",
-      operar_ciudad: "Operar una ciudad",
       fleet: "Fleet Partner",
       city: "City Partner",
       indefinido: "Todavía no lo sé",
@@ -420,10 +424,38 @@ export const es = {
     whatsappMessageExtra: "Mensaje: {message}. ",
   },
 
+  /* Landing de socios (/socios): GOU, Fleet Partner y City Partner. Reusa
+     las secciones investor y cities; acá van solo sus textos propios. */
+  partners: {
+    meta: {
+      title: "Socios: invertí o llevá la red a tu ciudad",
+      description:
+        "En alianza con GOU: comprá tu unidad, invertí en una flota de vehículos eléctricos (Fleet Partner) u operá la red en tu ciudad (City Partner).",
+    },
+    hero: {
+      eyebrow: "SOCIOS · EN ALIANZA CON",
+      title: "Sumate a la red de movilidad eléctrica.",
+      subtitle:
+        "Junto a GOU ofrecemos tres formas de participar: comprar tu unidad, invertir en una flota (Fleet Partner) u operar la red en tu ciudad (City Partner).",
+      ctaPrimary: "Ver los modelos",
+      ctaSecondary: "Quiero sumarme",
+      imageAlt: "Triciclo eléctrico EVO-Pasajeros de EVOTUC",
+      back: "Ver los vehículos EVOTUC",
+    },
+    contact: {
+      eyebrow: "SUMATE",
+      title: "¿Querés sumarte como socio?",
+      subtitle:
+        "Dejanos tus datos y te presentamos el modelo que mejor se ajusta a tu perfil. Te respondemos por WhatsApp.",
+      perks: ["Sin compromiso", "Te presentamos el modelo en una reunión", "Respuesta por WhatsApp"],
+      submit: "Enviar",
+    },
+  },
+
   footer: {
     navTitle: "Navegación",
     contactTitle: "Contacto",
-    partnerPrefix: "Aliado de",
+    partnersLink: "Inversores y ciudades",
     privacy: "Política de privacidad",
     legal:
       "© {year} {legalName} · CUIT {cuit} — {brand} es marca en trámite de registro. Todos los derechos reservados.",

@@ -22,15 +22,13 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           <div>
             <Logo dark />
             <p className="mt-4 max-w-xs text-paper/70">{dict.meta.tagline}</p>
-            <p className="mt-4 font-mono text-xs text-paper/50">
-              {t.partnerPrefix}{" "}
+            {/* Única puerta a la landing de socios (GOU, Fleet y City Partner). */}
+            <p className="mt-4 font-mono text-xs">
               <a
-                href={brand.partner.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={localePath(locale, "/socios")}
                 className="text-volt underline-offset-2 hover:underline"
               >
-                {brand.partner.name}
+                {t.partnersLink} →
               </a>
             </p>
             {socials.length > 0 && (

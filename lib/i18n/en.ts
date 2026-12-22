@@ -8,7 +8,7 @@ export const en: Dictionary = {
   meta: {
     title: "{brand} · Sustainable electric mobility for people, parcels and cargo",
     description:
-      "We import and sell 100% electric vehicles for passengers, delivery and cargo in Argentina. Zero emissions, lower cost per kilometre and a model designed so the vehicle becomes yours. GOU partner.",
+      "We import and sell 100% electric vehicles for passengers, delivery and cargo in Argentina. Zero emissions, lower cost per kilometre and a model designed so the vehicle becomes yours.",
     keywords: [
       "electric tricycle",
       "electric mobility Argentina",
@@ -20,19 +20,23 @@ export const en: Dictionary = {
     og: {
       alt: "{brand} · Electric mobility for passengers, delivery and cargo",
       lines: ["Electric mobility to", "carry, deliver and work."],
-      footer: "Official importer · {partner} partner · 100% electric",
+      footer: "Official importer · 100% electric",
     },
   },
 
   nav: {
     links: [
       { label: "Use cases", anchor: "casos-de-uso" },
-      { label: "Invest", anchor: "invertir" },
       { label: "Models", anchor: "el-vehiculo" },
-      { label: "For cities", anchor: "para-ciudades" },
       { label: "FAQ", anchor: "faq" },
     ],
     cta: "Get a quote",
+    partnerLinks: [
+      { label: "Partner models", anchor: "invertir" },
+      { label: "Cities", anchor: "para-ciudades" },
+      { label: "Contact", anchor: "contacto" },
+    ],
+    partnerCta: "Join us",
     home: "Home",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -44,7 +48,7 @@ export const en: Dictionary = {
   trustChips: ["100% electric", "UN38.3 certified", "Warranty and spare parts in Argentina"],
 
   hero: {
-    eyebrow: "OFFICIAL IMPORTER · PARTNER OF",
+    eyebrow: "OFFICIAL IMPORTER · 100% ELECTRIC",
     titleStart: "Electric mobility to carry people, deliver and work",
     titleHighlight: "without polluting.",
     subtitle:
@@ -69,8 +73,8 @@ export const en: Dictionary = {
       {
         id: "pasajeros",
         title: "Passengers (B2C)",
-        copy: "Join as a driver and own your vehicle and your time, in partnership with GOU.",
-        cta: "I want to own one",
+        copy: "Buy your own unit to carry passengers: 3 seats, up to 160 km per charge and no fuel costs.",
+        cta: "I want mine",
         alt: "Electric passenger tricycle",
       },
       {
@@ -97,8 +101,8 @@ export const en: Dictionary = {
       {
         id: "ciudades",
         title: "Cities and operators",
-        copy: "Launch a city with a proven model, together with GOU.",
-        cta: "Operate in my city",
+        copy: "Vehicles for municipalities and transport operators: electric, quiet, zero-emission urban service.",
+        cta: "Get a quote for my city",
         alt: "EVO-Pasajeros electric tricycle for city operations",
       },
       {
@@ -361,7 +365,6 @@ export const en: Dictionary = {
       vehiculos: "Buying vehicles",
       flota: "Fleet",
       delivery: "Delivery",
-      operar_ciudad: "Operating a city",
       fleet: "Fleet Partner",
       city: "City Partner",
       indefinido: "Not sure yet",
@@ -392,10 +395,36 @@ export const en: Dictionary = {
     whatsappMessageExtra: "Message: {message}. ",
   },
 
+  partners: {
+    meta: {
+      title: "Partners: invest or bring the network to your city",
+      description:
+        "In partnership with GOU: buy your own unit, invest in an electric vehicle fleet (Fleet Partner) or run the network in your city (City Partner).",
+    },
+    hero: {
+      eyebrow: "PARTNERS · IN PARTNERSHIP WITH",
+      title: "Join the electric mobility network.",
+      subtitle:
+        "Together with GOU we offer three ways to take part: buy your own unit, invest in a fleet (Fleet Partner) or run the network in your city (City Partner).",
+      ctaPrimary: "See the models",
+      ctaSecondary: "I want to join",
+      imageAlt: "EVOTUC EVO-Pasajeros electric tricycle",
+      back: "See EVOTUC vehicles",
+    },
+    contact: {
+      eyebrow: "JOIN US",
+      title: "Want to join as a partner?",
+      subtitle:
+        "Leave your details and we'll present the model that best fits your profile. We reply on WhatsApp.",
+      perks: ["No obligation", "We present the model in a meeting", "Reply on WhatsApp"],
+      submit: "Send",
+    },
+  },
+
   footer: {
     navTitle: "Navigation",
     contactTitle: "Contact",
-    partnerPrefix: "Partner of",
+    partnersLink: "Investors and cities",
     privacy: "Privacy policy",
     legal:
       "© {year} {legalName} · CUIT {cuit} — {brand} is a trademark pending registration. All rights reserved.",
