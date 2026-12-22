@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { vehicleModels, type VehicleModelId } from "@/lib/content";
 import type { Dictionary } from "@/lib/i18n";
-import { ArrowIcon, CheckIcon } from "@/components/ui/Icons";
+import { ArrowIcon, CheckIcon, PdfIcon } from "@/components/ui/Icons";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { trackEvent } from "@/lib/analytics";
@@ -133,7 +133,7 @@ export default function Vehicle({ t }: { t: Dictionary["vehicle"] }) {
               ))}
             </dl>
 
-            <div className="mt-8">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href={contactHref("vehiculos")}
                 onClick={(e) => {
@@ -145,8 +145,18 @@ export default function Vehicle({ t }: { t: Dictionary["vehicle"] }) {
                 {t.cta} {text.tab}
                 <ArrowIcon className="h-5 w-5" />
               </a>
-              <p className="mt-3 font-mono text-xs text-paper/60">{t.specsNote}</p>
+              <a
+                href={text.sheet}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("descarga_ficha", { modelo: active })}
+                className="btn-ghost-dark w-full sm:w-auto"
+              >
+                <PdfIcon className="h-5 w-5" />
+                {t.download}
+              </a>
             </div>
+            <p className="mt-3 font-mono text-xs text-paper/60">{t.specsNote}</p>
           </div>
         </div>
       </div>
