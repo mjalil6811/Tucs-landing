@@ -91,7 +91,8 @@ Reglas:
 
 | Variable | Dónde se saca |
 |---|---|
-| `NEXT_PUBLIC_GA4_ID` | Google Analytics → Admin → Flujos de datos → ID de medición (`G-…`) |
+| `NEXT_PUBLIC_GTM_ID` | Google Tag Manager → ID del contenedor (`GTM-…`). **En uso: `GTM-KTCXWLNX`**, que adentro tiene GA4 `G-6JQ30M44EB` |
+| `NEXT_PUBLIC_GA4_ID` | Solo si no se usa GTM: Google Analytics → ID de medición (`G-…`) |
 | `NEXT_PUBLIC_META_PIXEL_ID` | Meta → Administrador de eventos → ID del conjunto de datos |
 
 En producción se cargan en **Vercel → Settings → Environment Variables**
@@ -109,7 +110,7 @@ La política de privacidad lista solos los servicios activos.
 
 1. **Redes sociales** → crear las cuentas y pegar las URL en `lib/brand.ts` → `social`.
 2. **Dirección** → verificar abreviatura, altura y CP (`TODO` en `lib/brand.ts`); que coincida con la sede social de GALPEDAL.
-3. **Tracking** → cargar `NEXT_PUBLIC_GA4_ID` y `NEXT_PUBLIC_META_PIXEL_ID` en Vercel.
+3. **Meta Pixel** → crear el pixel y cargar `NEXT_PUBLIC_META_PIXEL_ID` en Vercel (Google ya está activo vía GTM).
 4. **Testimonios** → la sección queda oculta hasta cargar testimonios reales en `proof.testimonials` (los dos diccionarios).
 5. **Política de privacidad** → texto base; hacerla revisar por un asesor legal (la versión en inglés aclara que prevalece la española).
 6. **Inglés** → traducción propia; conviene que la revise alguien nativo antes de hacer campañas en inglés. La ficha técnica (PDF) está solo en español.
