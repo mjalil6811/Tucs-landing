@@ -2,10 +2,9 @@
 
 import Image from "next/image";
 import { brand } from "@/lib/brand";
-import { cityStatValues, vehicleModel } from "@/lib/content";
+import { vehicleModel } from "@/lib/content";
 import type { Dictionary } from "@/lib/i18n";
 import { fill } from "@/lib/i18n/format";
-import Counter from "@/components/ui/Counter";
 import Reveal from "@/components/ui/Reveal";
 import { trackEvent } from "@/lib/analytics";
 import { contactHref, goToContact } from "@/lib/contact";
@@ -59,22 +58,8 @@ export default function Cities({ t }: { t: Dictionary["cities"] }) {
                 className="object-cover"
               />
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              {cityStatValues.map((value, i) => (
-                <div
-                  key={t.statLabels[i]}
-                  className="rounded-2xl border border-paper/10 bg-paper/[0.04] p-5 text-center"
-                >
-                  <p className="font-display text-3xl font-extrabold text-volt sm:text-4xl">
-                    <Counter to={value} />
-                  </p>
-                  <p className="mt-2 text-xs text-paper/70">{t.statLabels[i]}</p>
-                </div>
-              ))}
-            </div>
-
             {/* Próximas ciudades */}
-            <div className="mt-6 rounded-2xl border border-paper/10 bg-paper/[0.04] p-5">
+            <div className="rounded-2xl border border-paper/10 bg-paper/[0.04] p-5">
               <p className="font-mono text-xs uppercase tracking-wider text-paper/60">{t.pipelineTitle}</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {t.pipeline.map((city) => (

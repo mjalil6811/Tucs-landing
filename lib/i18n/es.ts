@@ -51,7 +51,7 @@ export const es = {
     titleStart: "Movilidad eléctrica para trasladar, repartir y trabajar",
     titleHighlight: "sin contaminar.",
     subtitle:
-      "Importamos y comercializamos vehículos 100% eléctricos para pasajeros, delivery y carga. Más rendimiento por viaje, cero emisiones y un modelo pensado para que el vehículo se pague solo y sea tuyo.",
+      "Importamos y comercializamos vehículos 100% eléctricos para pasajeros, delivery y carga. Más rendimiento por viaje, cero emisiones y un modelo pensado para que el vehículo sea tuyo.",
     ctaPrimary: "Cotizar unidades",
     ctaSecondary: "Ver casos de uso",
     imageAlt: "Triciclo eléctrico EVOTUC City 7500, modelo SANDI SD7500, vista frontal",
@@ -93,14 +93,14 @@ export const es = {
       {
         id: "flotas",
         title: "Flotas y empresas (B2B)",
-        copy: "Equipá tu operación con unidades, repuestos y soporte. Financiación para flotas.",
+        copy: "Equipá tu operación con unidades, repuestos y soporte para tu empresa.",
         cta: "Cotizar flota",
         alt: "Flota de vehículos eléctricos EVOTUC",
       },
       {
         id: "ciudades",
         title: "Ciudades y operadores",
-        copy: "Abrí una ciudad con un modelo ya probado. Activación en ~90 días.",
+        copy: "Abrí una ciudad con un modelo ya probado, junto a GOU.",
         cta: "Operar en mi ciudad",
         alt: "Minicab eléctrico para operación en ciudades",
       },
@@ -250,15 +250,14 @@ export const es = {
     title: "El modelo ya funciona. Llevalo a tu ciudad.",
     bodyStart: "En alianza con",
     bodyOperating: "ya estamos operando en",
-    cities: ["San Francisco (Córdoba)", "Corrientes"],
+    cities: ["San Francisco (Córdoba)", "Reconquista (Santa Fe)"],
     and: "y",
     bodyEnd:
       ": operaciones reales que demuestran que lo eléctrico mueve negocios y ciudades. Hace 3 años que venimos desarrollando la unidad justa para el trabajo de todos los días.",
     cta: "Quiero operar en mi ciudad",
     imageAlt: "Triciclo eléctrico EVOTUC en operación urbana con pasajeros",
-    statLabels: ["Unidades en el parque EVOTUC", "Viajes diarios en operación"],
     pipelineTitle: "Próximas ciudades",
-    pipeline: ["Posadas", "Nordelta"],
+    pipeline: ["Posadas", "Formosa", "Ezeiza", "Rafaela"],
     footnote: "Datos de producto del modelo {model}. Parque y operación en alianza con {partner}.",
   },
 
@@ -274,27 +273,27 @@ export const es = {
     items: [
       {
         q: "¿Cómo es el patentamiento?",
-        a: "Te acompañamos en la gestión y documentación necesaria según la normativa de tu provincia/municipio. La unidad cuenta con certificaciones de importación y batería (UN38.3).",
+        a: "Las unidades están homologadas, con certificado EEC, y son aptas para patentar en Argentina. Te acompañamos con la documentación que pida tu provincia o municipio. La batería tiene certificación UN38.3.",
       },
       {
         q: "¿Cuál es la autonomía real?",
-        a: "El fabricante certifica 221 km de autonomía por carga para el EVOTUC City 7500, con una batería de litio de 76,8 V / 168 Ah (aprox. 12,9 kWh). En uso urbano real (arranques, paradas y carga variable) el rango efectivo puede variar según la operación, pero está dimensionada para cubrir una jornada completa de servicio con una sola carga.",
+        a: "El fabricante certifica 221 km de autonomía por carga para el EVOTUC City 7500, con una batería de litio ferrofosfato (LiFePO₄) de 76,8 V / 168 Ah (12,9 kWh). En uso urbano real (arranques, paradas y carga variable) el rango efectivo puede variar según la operación, pero está dimensionada para cubrir una jornada completa de servicio con una sola carga.",
       },
       {
         q: "¿Cuánto tarda y cómo se carga?",
-        a: "Se carga sobre una toma domiciliaria estándar, sin infraestructura especial, pensada para una carga nocturna que cubra toda la jornada siguiente. El tiempo exacto depende del cargador de la unidad; te lo confirmamos al cotizar.",
+        a: "Se conecta a 220 V monofásico. Con el cargador estándar, la carga completa tarda unas 5 horas (de 20 % a 80 %, 3 horas). Con el cargador rápido de 3.000 W, 2 horas. Una carga de noche cubre la jornada siguiente.",
       },
       {
         q: "¿Qué garantía tiene?",
-        a: "El vehículo cuenta con certificación de batería UN38.3 y certificaciones de importación. Incluye 12 meses de garantía comercial, con postventa y repuestos en el país.",
+        a: "12 meses de garantía de fábrica desde la entrega, en motor, controlador, transmisión, batería (falla total o capacidad por debajo del 80 %), carrocería, frenos, suspensión, parte eléctrica, cargadores y pintura. No cubre piezas de desgaste ni daños por golpes o falta de mantenimiento. Repuestos en el país.",
       },
       {
-        q: "¿Hay financiación o leasing?",
-        a: "Tres caminos: compra directa, leasing (alquiler con opción a compra) y condiciones para flotas. En el leasing trabajás con la unidad mientras pagás la cuota, hasta volverte dueño.",
+        q: "¿Envían al interior?",
+        a: "Sí, entregamos en cualquier destino del país. El flete está a cargo del cliente.",
       },
       {
         q: "¿Cuánto demora la entrega e importación?",
-        a: "El plazo de entrega estimado es de 90 días desde la confirmación del pedido. Al cotizar te confirmamos disponibilidad y tiempos según stock y configuración.",
+        a: "Si hay unidades en stock, la entrega es inmediata. Si hay que importarlas, el plazo estimado es de 90 días desde la confirmación del pedido. Al cotizar te confirmamos disponibilidad.",
       },
     ],
   },
@@ -314,7 +313,6 @@ export const es = {
     },
     interests: {
       vehiculos: "Comprar vehículos",
-      leasing: "Leasing",
       flota: "Flota",
       delivery: "Delivery",
       operar_ciudad: "Operar una ciudad",

@@ -48,7 +48,7 @@ export const en: Dictionary = {
     titleStart: "Electric mobility to carry people, deliver and work",
     titleHighlight: "without polluting.",
     subtitle:
-      "We import and sell 100% electric vehicles for passengers, delivery and cargo. More output per trip, zero emissions and a model designed so the vehicle pays for itself and becomes yours.",
+      "We import and sell 100% electric vehicles for passengers, delivery and cargo. More output per trip, zero emissions and a model designed so the vehicle becomes yours.",
     ctaPrimary: "Get a quote",
     ctaSecondary: "See use cases",
     imageAlt: "EVOTUC City 7500 electric tricycle, SANDI SD7500 model, front view",
@@ -90,14 +90,14 @@ export const en: Dictionary = {
       {
         id: "flotas",
         title: "Fleets and companies (B2B)",
-        copy: "Equip your operation with vehicles, spare parts and support. Fleet financing available.",
+        copy: "Equip your operation with vehicles, spare parts and support for your company.",
         cta: "Quote a fleet",
         alt: "Fleet of EVOTUC electric vehicles",
       },
       {
         id: "ciudades",
         title: "Cities and operators",
-        copy: "Launch a city with a proven model. Up and running in about 90 days.",
+        copy: "Launch a city with a proven model, together with GOU.",
         cta: "Operate in my city",
         alt: "Electric minicab for city operations",
       },
@@ -233,15 +233,14 @@ export const en: Dictionary = {
     title: "The model already works. Bring it to your city.",
     bodyStart: "In partnership with",
     bodyOperating: "we already operate in",
-    cities: ["San Francisco (Córdoba)", "Corrientes"],
+    cities: ["San Francisco (Córdoba)", "Reconquista (Santa Fe)"],
     and: "and",
     bodyEnd:
       ": real operations proving that electric moves businesses and cities. We've spent 3 years developing the right vehicle for everyday work.",
     cta: "I want to operate in my city",
     imageAlt: "EVOTUC electric tricycle carrying passengers in the city",
-    statLabels: ["Vehicles in the EVOTUC fleet", "Daily trips in operation"],
     pipelineTitle: "Next cities",
-    pipeline: ["Posadas", "Nordelta"],
+    pipeline: ["Posadas", "Formosa", "Ezeiza", "Rafaela"],
     footnote: "Product data for model {model}. Fleet and operation in partnership with {partner}.",
   },
 
@@ -256,27 +255,27 @@ export const en: Dictionary = {
     items: [
       {
         q: "How does vehicle registration work?",
-        a: "We help you with the paperwork required by your province or municipality. The vehicle has import and battery certifications (UN38.3).",
+        a: "The vehicles are type-approved, with EEC certification, and can be registered in Argentina. We help you with the paperwork your province or municipality requires. The battery is UN38.3 certified.",
       },
       {
         q: "What is the real-world range?",
-        a: "The manufacturer certifies 221 km per charge for the EVOTUC City 7500, with a 76.8 V / 168 Ah lithium battery (approx. 12.9 kWh). In real city use (starts, stops and varying loads) the effective range depends on the operation, but it is sized to cover a full working day on a single charge.",
+        a: "The manufacturer certifies 221 km per charge for the EVOTUC City 7500, with a 76.8 V / 168 Ah lithium iron phosphate (LiFePO₄) battery (12.9 kWh). In real city use (starts, stops and varying loads) the effective range depends on the operation, but it is sized to cover a full working day on a single charge.",
       },
       {
         q: "How is it charged and how long does it take?",
-        a: "It charges from a standard household outlet, with no special infrastructure, designed for an overnight charge that covers the whole next day. The exact time depends on the vehicle's charger; we confirm it when we quote.",
+        a: "It plugs into single-phase 220 V. With the standard charger a full charge takes about 5 hours (20 % to 80 %: 3 hours). With the 3,000 W fast charger, 2 hours. An overnight charge covers the next working day.",
       },
       {
         q: "What warranty does it have?",
-        a: "The vehicle has UN38.3 battery certification and import certifications. It includes a 12-month commercial warranty, with after-sales service and spare parts in Argentina.",
+        a: "12-month factory warranty from delivery, covering motor, controller, drivetrain, battery (total failure or capacity below 80 %), body, brakes, suspension, electrical parts, chargers and paint. Wear parts and damage from impacts or lack of maintenance are not covered. Spare parts in Argentina.",
       },
       {
-        q: "Is financing or leasing available?",
-        a: "Three options: direct purchase, leasing (rent-to-own) and fleet terms. With leasing you work with the vehicle while you pay the instalments, until you own it.",
+        q: "Do you ship outside Córdoba?",
+        a: "Yes, we deliver anywhere in Argentina. Freight is paid by the customer.",
       },
       {
         q: "How long do delivery and import take?",
-        a: "Estimated delivery is 90 days from order confirmation. When we quote, we confirm availability and timing based on stock and configuration.",
+        a: "If units are in stock, delivery is immediate. If they need to be imported, the estimated lead time is 90 days from order confirmation. When we quote, we confirm availability.",
       },
     ],
   },
@@ -296,7 +295,6 @@ export const en: Dictionary = {
     },
     interests: {
       vehiculos: "Buying vehicles",
-      leasing: "Leasing",
       flota: "Fleet",
       delivery: "Delivery",
       operar_ciudad: "Operating a city",
