@@ -51,7 +51,7 @@ export const en: Dictionary = {
       "We import and sell 100% electric vehicles for passengers, delivery and cargo. More output per trip, zero emissions and a model designed so the vehicle becomes yours.",
     ctaPrimary: "Get a quote",
     ctaSecondary: "See use cases",
-    imageAlt: "EVOTUC City 7500 electric tricycle, SANDI SD7500 model, front view",
+    imageAlt: "EVOTUC EVO-Pasajeros electric tricycle, front view",
     modelLabel: "MODEL",
     rangeBadge: "KM RANGE",
     photoNote: "Manufacturer catalogue photo · EVOTUC units may differ in details",
@@ -99,7 +99,7 @@ export const en: Dictionary = {
         title: "Cities and operators",
         copy: "Launch a city with a proven model, together with GOU.",
         cta: "Operate in my city",
-        alt: "EVOTUC City 7500 electric tricycle for city operations",
+        alt: "EVO-Pasajeros electric tricycle for city operations",
       },
       {
         id: "turismo",
@@ -221,10 +221,10 @@ export const en: Dictionary = {
     models: [
       {
         id: "city",
-        tab: "City 7500",
-        name: "EVOTUC City 7500",
+        tab: "EVO-Pasajeros",
+        name: "EVO-Pasajeros",
         tagline: "Electric tricycle for 3 passengers. Ideal for urban transport, tourism and city tours.",
-        alt: "EVOTUC City 7500 electric passenger tricycle, orange",
+        alt: "EVO-Pasajeros electric passenger tricycle, orange",
         features: ["3 passengers", "Integrated differential axle", "Hydraulic brakes", "IP67 motor"],
         specs: [
           { label: "Range", value: "160", unit: "km at 50 km/h" },
@@ -239,10 +239,10 @@ export const en: Dictionary = {
       },
       {
         id: "caja",
-        tab: "Cargo open box",
-        name: "EVOTUC Cargo 7500 · Open box",
+        tab: "EVO-Cargo",
+        name: "EVO-Cargo",
         tagline: "Electric cargo tricycle with a 1.70 × 1.20 m open box and up to 600 kg payload.",
-        alt: "EVOTUC Cargo 7500 electric cargo tricycle with open box, blue",
+        alt: "EVO-Cargo electric cargo tricycle with open box, blue",
         features: ["1.70 × 1.20 m box", "Integrated differential axle", "Hydraulic brakes", "IP67 motor"],
         specs: [
           { label: "Range", value: "140", unit: "km fully loaded" },
@@ -257,10 +257,10 @@ export const en: Dictionary = {
       },
       {
         id: "furgon",
-        tab: "Cargo van",
-        name: "EVOTUC Cargo 7500 · Van",
+        tab: "EVO-Entregas",
+        name: "EVO-Entregas",
         tagline: "Closed electric van for deliveries and last mile, with up to 500 kg payload.",
-        alt: "EVOTUC Cargo 7500 electric van with closed box, white",
+        alt: "EVO-Entregas electric van with closed box, white",
         features: ["Closed box", "Integrated differential axle", "Hydraulic brakes", "IP67 motor and controller"],
         specs: [
           { label: "Range", value: "140", unit: "km fully loaded" },
@@ -307,7 +307,7 @@ export const en: Dictionary = {
       },
       {
         q: "What is the real-world range?",
-        a: "According to the manufacturer, the City 7500 covers up to 160 km per charge at 50 km/h, and the Cargo 7500 models (open box and van) 140 km fully loaded. All three use a 76.8 V / 168 Ah lithium battery (12.9 kWh). In real use (starts, stops and varying loads) range depends on the operation, but it covers a full working day on a single charge.",
+        a: "According to the manufacturer, the EVO-Pasajeros covers up to 160 km per charge at 50 km/h, and the EVO-Cargo and EVO-Entregas 140 km fully loaded. All three use a 76.8 V / 168 Ah lithium battery (12.9 kWh). In real use (starts, stops and varying loads) range depends on the operation, but it covers a full working day on a single charge.",
       },
       {
         q: "How is it charged and how long does it take?",
@@ -319,7 +319,7 @@ export const en: Dictionary = {
       },
       {
         q: "What colours are available?",
-        a: "City 7500 in orange, Cargo 7500 open box in blue and Cargo 7500 van in white. Other colours on request. Ask on WhatsApp what is in stock.",
+        a: "EVO-Pasajeros in orange, EVO-Cargo in blue and EVO-Entregas in white. Other colours on request. Ask on WhatsApp what is in stock.",
       },
       {
         q: "Can it be used in the rain?",

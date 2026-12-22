@@ -59,7 +59,7 @@ export default function Hero({ t }: { t: Dictionary["hero"] }) {
 
         </div>
 
-        {/* Columna visual: EVOTUC City 7500 (foto de catálogo del fabricante) */}
+        {/* Columna visual: EVO-Pasajeros (foto de catálogo del fabricante) */}
         <div className="relative">
           <motion.div
             initial={reduce ? false : { opacity: 0, scale: 0.96 }}

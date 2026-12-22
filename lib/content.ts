@@ -37,7 +37,7 @@ export type VehicleModelId = (typeof vehicleModels)[number]["id"];
 
 /** Modelo principal (pasajeros): el que muestran el hero y las stats. */
 export const vehicleModel = vehicleModels[0].code;
-/** Autonomía del City 7500 según fabricante: carga completa, a 50 km/h. */
+/** Autonomía del EVO-Pasajeros según fabricante: carga completa, a 50 km/h. */
 export const vehicleRangeKm = 160;
 
 /* ------------------------------- Formulario -------------------------------- */
@@ -96,7 +96,7 @@ export const investorInterest = {
 
 /* ---------------------------- Ciudades y stats ----------------------------- */
 
-/** Stats de producto del City 7500 (SD7500-KKDZK-2). Etiquetas en el diccionario. */
+/** Stats de producto del EVO-Pasajeros (SD7500-KKDZK-2). Etiquetas en el diccionario. */
 export const productStats = [
   { value: 100, suffix: "%" },
   { value: 0, suffix: " L" },
