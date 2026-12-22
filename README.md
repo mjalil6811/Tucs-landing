@@ -80,7 +80,7 @@ Reglas:
 | Razón social | GALPEDAL 2000 S.A.S. · CUIT `30-71905600-4` (`legalName`, `cuit`) |
 | WhatsApp | `+54 9 351 390 2753` (`whatsapp: "5493513902753"`) |
 | Email | `info@evotuc.com` |
-| Dominio | `https://evotuc.com.ar` |
+| Dominio | `https://www.evotuc.com` (evotuc.com redirige a www) |
 | Dirección | Pulv. Soldado Ramón Cabrera, Córdoba Capital |
 | Redes | Todavía no existen: vacías en `social` (se ocultan solas) |
 
@@ -107,13 +107,12 @@ La política de privacidad lista solos los servicios activos.
 
 ## Pendientes / a confirmar antes de escalar
 
-1. **Dominio vs. email** → el sitio usa `evotuc.com.ar` pero el email es `@evotuc.com`. Confirmar cuál es el correcto.
-2. **Redes sociales** → crear las cuentas y pegar las URL en `lib/brand.ts` → `social`.
-3. **Dirección** → verificar abreviatura, altura y CP (`TODO` en `lib/brand.ts`); que coincida con la sede social de GALPEDAL.
-4. **Tracking** → cargar `NEXT_PUBLIC_GA4_ID` y `NEXT_PUBLIC_META_PIXEL_ID` en Vercel.
-5. **Testimonios** → la sección queda oculta hasta cargar testimonios reales en `proof.testimonials` (los dos diccionarios).
-6. **Política de privacidad** → texto base; hacerla revisar por un asesor legal (la versión en inglés aclara que prevalece la española).
-7. **Inglés** → traducción propia; conviene que la revise alguien nativo antes de hacer campañas en inglés. La ficha técnica (PDF) está solo en español.
+1. **Redes sociales** → crear las cuentas y pegar las URL en `lib/brand.ts` → `social`.
+2. **Dirección** → verificar abreviatura, altura y CP (`TODO` en `lib/brand.ts`); que coincida con la sede social de GALPEDAL.
+3. **Tracking** → cargar `NEXT_PUBLIC_GA4_ID` y `NEXT_PUBLIC_META_PIXEL_ID` en Vercel.
+4. **Testimonios** → la sección queda oculta hasta cargar testimonios reales en `proof.testimonials` (los dos diccionarios).
+5. **Política de privacidad** → texto base; hacerla revisar por un asesor legal (la versión en inglés aclara que prevalece la española).
+6. **Inglés** → traducción propia; conviene que la revise alguien nativo antes de hacer campañas en inglés. La ficha técnica (PDF) está solo en español.
 
 ## Desarrollo local
 
@@ -127,6 +126,7 @@ npm run build       # build de producción
 
 ## Deploy
 
-`.github/workflows/deploy-vercel.yml` despliega a producción en cada push a
-`main` (secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`). Los
-headers de seguridad están en `next.config.mjs`.
+Vercel está conectado al repo (integración de Git): cada push a `main` se
+publica en producción (www.evotuc.com) y cada PR genera una vista previa
+protegida. Las variables de entorno se cargan en Vercel → Settings →
+Environment Variables. Los headers de seguridad están en `next.config.mjs`.

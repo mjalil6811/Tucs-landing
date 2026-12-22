@@ -23,7 +23,8 @@ export const brand = {
   /* Tagline y descripción SEO dependen del idioma: están en lib/i18n (meta). */
 
   /** Dominio canónico para SEO (sin slash final). */
-  url: "https://evotuc.com.ar",
+  // evotuc.com redirige a www: usar la URL final para canonical, OG y sitemap.
+  url: "https://www.evotuc.com",
 
   /** Contacto */
   email: "info@evotuc.com",
