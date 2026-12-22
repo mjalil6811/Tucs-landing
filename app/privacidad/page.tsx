@@ -32,7 +32,8 @@ export default function Privacidad() {
         <section>
           <h2>Quiénes somos</h2>
           <p>
-            {brand.name} es una marca de <b>{brand.legalName}</b>, con domicilio en {brand.address}.
+            {brand.name} es una marca de <b>{brand.legalName}</b>, CUIT {brand.cuit}, con domicilio
+            en {brand.address}.
             Somos responsables de los datos personales que se cargan en este sitio ({domain}).
           </p>
         </section>

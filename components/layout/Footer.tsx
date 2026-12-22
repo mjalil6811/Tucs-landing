@@ -111,7 +111,7 @@ export default function Footer() {
 
         <div className="py-6 text-center text-sm text-paper/50">
           <p>
-            © {year} {brand.legalName} — {brand.name} es marca en trámite de
+            © {year} {brand.legalName} · CUIT {brand.cuit} — {brand.name} es marca en trámite de
             registro. Todos los derechos reservados.
           </p>
         </div>

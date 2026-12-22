@@ -17,6 +17,7 @@ function StructuredData() {
     "@type": "Organization",
     name: brand.name,
     legalName: brand.legalName,
+    taxID: brand.cuit,
     url: brand.url,
     description: brand.description,
     email: brand.email,

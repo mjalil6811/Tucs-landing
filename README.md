@@ -1,6 +1,6 @@
 # EVOTUC · Landing
 
-Landing de alta conversión para **EVOTUC** (marca comercial de **MALER S.A.S.**),
+Landing de alta conversión para **EVOTUC** (marca comercial de **GALPEDAL 2000 S.A.S.**, CUIT 30-71905600-4),
 importadora y comercializadora de movilidad eléctrica en Argentina, aliada de
 **GOU**. El objetivo del sitio es **generar consultas calificadas** (formulario →
 WhatsApp) de compradores, flotas e inversores.
@@ -68,33 +68,40 @@ Reglas:
 
 | Dato | Valor |
 |---|---|
+| Razón social | GALPEDAL 2000 S.A.S. · CUIT `30-71905600-4` (`legalName`, `cuit`) |
 | WhatsApp | `+54 9 351 390 2753` (`whatsapp: "5493513902753"`) |
 | Email | `info@evotuc.com` |
 | Dominio | `https://evotuc.com.ar` |
 | Dirección | Pulv. Soldado Ramón Cabrera, Córdoba Capital |
-| Redes | Instagram, LinkedIn y Facebook `/evotuc` |
+| Redes | Todavía no existen: vacías en `social` (se ocultan solas) |
 
 ## Tracking y formulario
 
-En `lib/brand.ts` → `integrations`:
+**GA4 y Meta Pixel** se activan con variables de entorno, sin tocar código
+(ver `.env.example`):
 
-```ts
-integrations: {
-  formspreeEndpoint: "", // "https://formspree.io/f/xxxx" o "" para abrir WhatsApp
-  ga4Id: "",             // "G-XXXXXXXXXX" o "" para desactivar
-  metaPixelId: "",       // "1234567890" o "" para desactivar
-}
-```
+| Variable | Dónde se saca |
+|---|---|
+| `NEXT_PUBLIC_GA4_ID` | Google Analytics → Admin → Flujos de datos → ID de medición (`G-…`) |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Meta → Administrador de eventos → ID del conjunto de datos |
 
-Si un ID está vacío, ese script no se carga. La política de privacidad lista
-solos los servicios activos.
+En producción se cargan en **Vercel → Settings → Environment Variables**
+(Production) y se hace un redeploy. En local, en `.env.local`.
+
+Eventos que ya se envían (`lib/analytics.ts`): `Lead` al enviar el formulario,
+`Contact` al tocar el WhatsApp flotante, y eventos custom por cada CTA
+(`cta_cotizar`, `cta_caso_de_uso`, `cta_fleet_partner_click`, `descarga_ficha`, …).
+
+El formulario usa WhatsApp; para recibirlo por email, pegar un endpoint de
+Formspree en `lib/brand.ts` → `integrations.formspreeEndpoint`.
+La política de privacidad lista solos los servicios activos.
 
 ## Pendientes / a confirmar antes de escalar
 
 1. **Dominio vs. email** → el sitio usa `evotuc.com.ar` pero el email es `@evotuc.com`. Confirmar cuál es el correcto.
-2. **Redes sociales** → confirmar que existan `instagram.com/evotuc`, `linkedin.com/company/evotuc` y `facebook.com/evotuc`; si no, dejarlas en `""`.
-3. **Dirección** → verificar abreviatura, altura y CP (`TODO` en `lib/brand.ts`). Sumar CUIT a la política de privacidad.
-4. **Tracking** → hoy GA4 y Meta Pixel están apagados (IDs vacíos): no se mide ninguna conversión.
+2. **Redes sociales** → crear las cuentas y pegar las URL en `lib/brand.ts` → `social`.
+3. **Dirección** → verificar abreviatura, altura y CP (`TODO` en `lib/brand.ts`); que coincida con la sede social de GALPEDAL.
+4. **Tracking** → cargar `NEXT_PUBLIC_GA4_ID` y `NEXT_PUBLIC_META_PIXEL_ID` en Vercel.
 5. **Testimonios** → la sección queda oculta hasta cargar testimonios reales en `lib/content.ts`.
 6. **Política de privacidad** → texto base; hacerla revisar por un asesor legal.
 

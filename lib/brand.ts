@@ -15,8 +15,10 @@
 export const brand = {
   /** NOMBRE DE TRABAJO — reemplazable en segundos desde acá. */
   name: "EVOTUC",
-  /** Razón social / nombre legal (footer, avisos). */
-  legalName: "MALER S.A.S.",
+  /** Razón social / nombre legal (footer, privacidad, datos estructurados). */
+  legalName: "GALPEDAL 2000 S.A.S.",
+  /** CUIT de la razón social (Resolución IPJ Córdoba). */
+  cuit: "30-71905600-4",
   /** Tagline corto de marca. */
   tagline: "Movilidad eléctrica que mueve tu negocio sin contaminar.",
   /** Descripción para SEO / Open Graph. */
@@ -42,23 +44,30 @@ export const brand = {
     url: "https://gou.ar/",
   },
 
-  /** Redes sociales (dejá "" para ocultar). */
+  /**
+   * Redes sociales (dejá "" para ocultar). Vacías hasta crear las cuentas:
+   * cuando existan, pegá la URL y aparecen solas en el footer y en el SEO.
+   */
   social: {
-    instagram: "https://instagram.com/evotuc",
-    linkedin: "https://linkedin.com/company/evotuc",
-    facebook: "https://facebook.com/evotuc",
+    instagram: "",
+    linkedin: "",
+    facebook: "",
   },
 
   /**
    * Integraciones conectables.
    * - formspreeEndpoint: pegá tu endpoint de Formspree (https://formspree.io/f/xxxx)
    *   o dejá "" para que el form abra WhatsApp con el mensaje prearmado.
-   * - ga4Id / metaPixelId: dejá "" para deshabilitar el tracking.
+   * - ga4Id / metaPixelId: se cargan desde variables de entorno (en Vercel:
+   *   Settings → Environment Variables), así se activan sin tocar código:
+   *     NEXT_PUBLIC_GA4_ID        → "G-XXXXXXXXXX"
+   *     NEXT_PUBLIC_META_PIXEL_ID → "1234567890"
+   *   Si no están definidas, el script no se carga.
    */
   integrations: {
     formspreeEndpoint: "",
-    ga4Id: "", // p.ej. "G-XXXXXXXXXX"
-    metaPixelId: "", // p.ej. "1234567890"
+    ga4Id: process.env.NEXT_PUBLIC_GA4_ID ?? "",
+    metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "",
   },
 
   /**
