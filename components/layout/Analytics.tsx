@@ -2,15 +2,39 @@ import Script from "next/script";
 import { brand } from "@/lib/brand";
 
 /**
- * Inyecta GA4 y Meta Pixel solo si hay IDs configurados en lib/brand.ts.
- * Usa next/script con strategy "afterInteractive" para no penalizar el LCP.
+ * Tracking. Cada script se carga solo si su ID está configurado (lib/brand.ts):
+ * - Google Tag Manager (gtmId): contenedor con GA4 adentro. Si está, tiene
+ *   prioridad y NO se carga GA4 directo (evita contar todo dos veces).
+ * - GA4 directo (ga4Id): alternativa sin GTM.
+ * - Meta Pixel (metaPixelId).
+ * Usa next/script "afterInteractive" para no penalizar la carga de la página.
+ * Los eventos se envían con trackEvent() de lib/analytics.ts.
  */
 export default function Analytics() {
-  const { ga4Id, metaPixelId } = brand.integrations;
+  const { gtmId, ga4Id, metaPixelId } = brand.integrations;
+  const useGa4Direct = !gtmId && !!ga4Id;
 
   return (
     <>
-      {ga4Id ? (
+      {gtmId ? (
+        <>
+          <Script id="gtm-init" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              window.gtag = window.gtag || function(){dataLayer.push(arguments);};
+              gtag('js', new Date());
+              dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+            `}
+          </Script>
+          <Script
+            id="gtm"
+            src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+            strategy="afterInteractive"
+          />
+        </>
+      ) : null}
+
+      {useGa4Direct ? (
         <>
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}

@@ -31,7 +31,8 @@ export function generateMetadata({ params }: Params): Metadata {
 
 export default function Privacidad({ params }: Params) {
   const t = getDictionary(localeOf(params.lang)).privacy;
-  const { formspreeEndpoint, ga4Id, metaPixelId } = brand.integrations;
+  const { formspreeEndpoint, gtmId, ga4Id, metaPixelId } = brand.integrations;
+  const googleAnalytics = !!(gtmId || ga4Id);
   const vars = {
     brand: brand.name,
     legalName: brand.legalName,
@@ -40,7 +41,7 @@ export default function Privacidad({ params }: Params) {
     domain: brand.url.replace(/^https?:\/\//, ""),
   };
 
-  const trackers = [ga4Id && t.trackingNames.ga4, metaPixelId && t.trackingNames.meta].filter(
+  const trackers = [googleAnalytics && t.trackingNames.ga4, metaPixelId && t.trackingNames.meta].filter(
     Boolean,
   ) as string[];
 
@@ -48,7 +49,7 @@ export default function Privacidad({ params }: Params) {
     t.services.whatsapp,
     formspreeEndpoint && t.services.formspree,
     t.services.vercel,
-    ga4Id && t.services.ga4,
+    googleAnalytics && t.services.ga4,
     metaPixelId && t.services.meta,
   ].filter(Boolean) as string[];
 

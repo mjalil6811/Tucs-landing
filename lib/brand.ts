@@ -56,14 +56,16 @@ export const brand = {
    * Integraciones conectables.
    * - formspreeEndpoint: pegá tu endpoint de Formspree (https://formspree.io/f/xxxx)
    *   o dejá "" para que el form abra WhatsApp con el mensaje prearmado.
-   * - ga4Id / metaPixelId: se cargan desde variables de entorno (en Vercel:
-   *   Settings → Environment Variables), así se activan sin tocar código:
-   *     NEXT_PUBLIC_GA4_ID        → "G-XXXXXXXXXX"
+   * - gtmId / ga4Id / metaPixelId: se cargan desde variables de entorno (en
+   *   Vercel: Settings → Environment Variables), así se activan sin tocar código:
+   *     NEXT_PUBLIC_GTM_ID        → "GTM-XXXXXXX" (Google Tag Manager; GA4 se configura adentro)
+   *     NEXT_PUBLIC_GA4_ID        → "G-XXXXXXXXXX" (solo si NO se usa GTM)
    *     NEXT_PUBLIC_META_PIXEL_ID → "1234567890"
    *   Si no están definidas, el script no se carga.
    */
   integrations: {
     formspreeEndpoint: "",
+    gtmId: process.env.NEXT_PUBLIC_GTM_ID ?? "",
     ga4Id: process.env.NEXT_PUBLIC_GA4_ID ?? "",
     metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "",
   },
