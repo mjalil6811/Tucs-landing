@@ -1,15 +1,44 @@
 /**
- * Datos que NO dependen del idioma: modelo, números, imágenes, códigos.
+ * Datos que NO dependen del idioma: modelos, números, imágenes, códigos.
  * Los textos están en los diccionarios: lib/i18n/es.ts y lib/i18n/en.ts.
- * Las specs del vehículo son reales (modelo SANDI SD7500-KKDZK-1, "EVOTUC City 7500").
- * No incluir precios.
+ * Specs tomadas de las fichas públicas del fabricante (Langfang Sandi) de los
+ * tres modelos que vende EVOTUC. No incluir precios.
  */
 
-/* --------------------------------- Vehículo -------------------------------- */
+/* --------------------------------- Modelos --------------------------------- */
 
-export const vehicleModel = "SD7500-KKDZK-1";
-/** Autonomía certificada por el fabricante (km). */
-export const vehicleRangeKm = 221;
+/**
+ * Los tres modelos a la venta. Los textos (nombre, specs, alt) van en el
+ * diccionario, en `vehicle.models`, con el mismo `id`.
+ */
+export const vehicleModels = [
+  {
+    id: "city",
+    code: "SD7500-KKDZK-2",
+    images: ["/images/modelos/city-7500-1.jpg", "/images/modelos/city-7500-2.jpg", "/images/modelos/city-7500-3.jpg"],
+  },
+  {
+    id: "caja",
+    code: "SD7500-KYDZH-3",
+    images: [
+      "/images/modelos/cargo-caja-abierta-1.jpg",
+      "/images/modelos/cargo-caja-abierta-2.jpg",
+      "/images/modelos/cargo-caja-abierta-3.jpg",
+    ],
+  },
+  {
+    id: "furgon",
+    code: "SD7500-KYDZH-2",
+    images: ["/images/modelos/cargo-furgon-1.jpg", "/images/modelos/cargo-furgon-2.jpg", "/images/modelos/cargo-furgon-3.jpg"],
+  },
+] as const;
+
+export type VehicleModelId = (typeof vehicleModels)[number]["id"];
+
+/** Modelo principal (pasajeros): el que muestran el hero y las stats. */
+export const vehicleModel = vehicleModels[0].code;
+/** Autonomía del City 7500 según fabricante: carga completa, a 50 km/h. */
+export const vehicleRangeKm = 160;
 
 /* ------------------------------- Formulario -------------------------------- */
 
@@ -40,13 +69,13 @@ export type UseCaseIcon = "passengers" | "delivery" | "cargo" | "fleet" | "city"
 
 /** Datos fijos de cada caso de uso; los textos van en el diccionario (mismo `id`). */
 export const useCaseMedia = {
-  pasajeros: { icon: "passengers", interest: "vehiculos", image: "/images/catalogo/evotuc-city.png", fit: "contain" },
-  delivery: { icon: "delivery", interest: "delivery", image: "/images/catalogo/evotuc-reparto.png", fit: "contain" },
-  carga: { icon: "cargo", interest: "vehiculos", image: "/images/catalogo/evotuc-carga.png", fit: "contain" },
+  pasajeros: { icon: "passengers", interest: "vehiculos", image: "/images/modelos/city-7500-1.jpg", fit: "cover" },
+  delivery: { icon: "delivery", interest: "delivery", image: "/images/modelos/cargo-furgon-1.jpg", fit: "cover" },
+  carga: { icon: "cargo", interest: "vehiculos", image: "/images/modelos/cargo-caja-abierta-1.jpg", fit: "cover" },
   // Foto con fondo (no recortada): llena la caja en vez de flotar en el medio.
-  flotas: { icon: "fleet", interest: "flota", image: "/images/catalogo/evotuc-flota.png", fit: "cover" },
-  ciudades: { icon: "city", interest: "operar_ciudad", image: "/images/catalogo/evotuc-mini.png", fit: "contain" },
-  turismo: { icon: "tourism", interest: "vehiculos", image: "/images/catalogo/evotuc-paseo.png", fit: "contain" },
+  flotas: { icon: "fleet", interest: "flota", image: "/images/modelos/cargo-furgon-4.jpg", fit: "cover" },
+  ciudades: { icon: "city", interest: "operar_ciudad", image: "/images/modelos/city-7500-4.jpg", fit: "cover" },
+  turismo: { icon: "tourism", interest: "vehiculos", image: "/images/modelos/city-7500-3.jpg", fit: "cover" },
 } as const satisfies Record<
   string,
   { icon: UseCaseIcon; interest: Interest; image: string; fit: "contain" | "cover" }
@@ -67,7 +96,7 @@ export const investorInterest = {
 
 /* ---------------------------- Ciudades y stats ----------------------------- */
 
-/** Stats de producto del modelo SD7500-KKDZK-1. Etiquetas en el diccionario. */
+/** Stats de producto del City 7500 (SD7500-KKDZK-2). Etiquetas en el diccionario. */
 export const productStats = [
   { value: 100, suffix: "%" },
   { value: 0, suffix: " L" },

@@ -28,7 +28,7 @@ export const en: Dictionary = {
     links: [
       { label: "Use cases", anchor: "casos-de-uso" },
       { label: "Invest", anchor: "invertir" },
-      { label: "The vehicle", anchor: "el-vehiculo" },
+      { label: "Models", anchor: "el-vehiculo" },
       { label: "For cities", anchor: "para-ciudades" },
       { label: "FAQ", anchor: "faq" },
     ],
@@ -61,9 +61,9 @@ export const en: Dictionary = {
 
   useCases: {
     eyebrow: "USE CASES",
-    title: "One vehicle. Many jobs.",
+    title: "Three models. Many jobs.",
     subtitle:
-      "The same electric tricycle handles passenger transport, deliveries and light cargo. You choose what for.",
+      "Passengers, deliveries or light cargo: there is an EVOTUC model for every job. You choose what for.",
     swipeHint: "Swipe to see more",
     items: [
       {
@@ -99,7 +99,7 @@ export const en: Dictionary = {
         title: "Cities and operators",
         copy: "Launch a city with a proven model, together with GOU.",
         cta: "Operate in my city",
-        alt: "Electric minicab for city operations",
+        alt: "EVOTUC City 7500 electric tricycle for city operations",
       },
       {
         id: "turismo",
@@ -208,24 +208,72 @@ export const en: Dictionary = {
   },
 
   vehicle: {
-    eyebrow: "THE VEHICLE",
-    title: "Built to work every day.",
+    eyebrow: "THE MODELS",
+    title: "Three models. One platform built for everyday work.",
+    subtitle:
+      "Passengers, cargo or delivery: all three share a 7.5 kW motor, a 76.8 V / 168 Ah lithium battery and an integrated differential axle.",
+    tabsLabel: "Choose a model",
     modelLabel: "MODEL",
-    imageAlt: "EVOTUC City 7500 electric tricycle, SANDI SD7500 model, rear 3/4 view",
-    photoNote: "Manufacturer catalogue photo · EVOTUC units may differ in details",
-    features: ["3 passengers", "Integrated differential axle", "Hydraulic brakes", "IP67 components"],
-    specs: [
-      { label: "Range", value: "221", unit: "km" },
-      { label: "Top speed", value: "72", unit: "km/h" },
-      { label: "Power", value: "7.5", unit: "kW · 72V" },
-      { label: "Capacity", value: "3", unit: "passengers" },
-      { label: "Lithium battery", value: "76.8V / 168", unit: "Ah" },
-      { label: "Max. gradient", value: "≥ 35", unit: "%" },
-      { label: "Brakes", value: "Hydraulic", unit: "20 m" },
-      { label: "Controller", value: "Smart 72V", unit: "IP67" },
+    photoLabel: "View photo",
+    photoNote: "Manufacturer photos · the EVOTUC unit may differ in details",
+    cta: "Get a quote:",
+    specsNote: "Manufacturer data (Langfang Sandi). Range varies with load, speed and use.",
+    models: [
+      {
+        id: "city",
+        tab: "City 7500",
+        name: "EVOTUC City 7500",
+        tagline: "Electric tricycle for 3 passengers. Ideal for urban transport, tourism and city tours.",
+        alt: "EVOTUC City 7500 electric passenger tricycle, orange",
+        features: ["3 passengers", "Integrated differential axle", "Hydraulic brakes", "IP67 motor"],
+        specs: [
+          { label: "Range", value: "160", unit: "km at 50 km/h" },
+          { label: "Top speed", value: "72", unit: "km/h" },
+          { label: "Power", value: "7.5", unit: "kW · 72V" },
+          { label: "Capacity", value: "3", unit: "passengers" },
+          { label: "Lithium battery", value: "76.8V / 168", unit: "Ah" },
+          { label: "Max. gradient", value: "≥ 35", unit: "%" },
+          { label: "Charging time", value: "6.5", unit: "h" },
+          { label: "Brakes", value: "Hydraulic" },
+        ],
+      },
+      {
+        id: "caja",
+        tab: "Cargo open box",
+        name: "EVOTUC Cargo 7500 · Open box",
+        tagline: "Electric cargo tricycle with a 1.70 × 1.20 m open box and up to 600 kg payload.",
+        alt: "EVOTUC Cargo 7500 electric cargo tricycle with open box, blue",
+        features: ["1.70 × 1.20 m box", "Integrated differential axle", "Hydraulic brakes", "IP67 motor"],
+        specs: [
+          { label: "Range", value: "140", unit: "km fully loaded" },
+          { label: "Top speed", value: "60", unit: "km/h" },
+          { label: "Power", value: "7.5", unit: "kW · 72V" },
+          { label: "Payload", value: "600", unit: "kg" },
+          { label: "Lithium battery", value: "76.8V / 168", unit: "Ah" },
+          { label: "Max. gradient", value: "≥ 35", unit: "%" },
+          { label: "Charging time", value: "6.5", unit: "h" },
+          { label: "Dimensions", value: "3,175 × 1,470", unit: "× 1,825 mm" },
+        ],
+      },
+      {
+        id: "furgon",
+        tab: "Cargo van",
+        name: "EVOTUC Cargo 7500 · Van",
+        tagline: "Closed electric van for deliveries and last mile, with up to 500 kg payload.",
+        alt: "EVOTUC Cargo 7500 electric van with closed box, white",
+        features: ["Closed box", "Integrated differential axle", "Hydraulic brakes", "IP67 motor and controller"],
+        specs: [
+          { label: "Range", value: "140", unit: "km fully loaded" },
+          { label: "Top speed", value: "60", unit: "km/h" },
+          { label: "Power", value: "7.5", unit: "kW · 72V" },
+          { label: "Payload", value: "500", unit: "kg" },
+          { label: "Lithium battery", value: "76.8V / 168", unit: "Ah" },
+          { label: "Max. gradient", value: "≥ 35", unit: "%" },
+          { label: "Charging time", value: "6.5", unit: "h" },
+          { label: "Brakes", value: "Hydraulic" },
+        ],
+      },
     ],
-    download: "Download spec sheet (PDF)",
-    downloadNote: "Official SANDI manufacturer spec sheet (in Spanish).",
   },
 
   cities: {
@@ -259,15 +307,27 @@ export const en: Dictionary = {
       },
       {
         q: "What is the real-world range?",
-        a: "The manufacturer certifies 221 km per charge for the EVOTUC City 7500, with a 76.8 V / 168 Ah lithium iron phosphate (LiFePO₄) battery (12.9 kWh). In real city use (starts, stops and varying loads) the effective range depends on the operation, but it is sized to cover a full working day on a single charge.",
+        a: "According to the manufacturer, the City 7500 covers up to 160 km per charge at 50 km/h, and the Cargo 7500 models (open box and van) 140 km fully loaded. All three use a 76.8 V / 168 Ah lithium battery (12.9 kWh). In real use (starts, stops and varying loads) range depends on the operation, but it covers a full working day on a single charge.",
       },
       {
         q: "How is it charged and how long does it take?",
-        a: "It plugs into single-phase 220 V. With the standard charger a full charge takes about 5 hours (20 % to 80 %: 3 hours). With the 3,000 W fast charger, 2 hours. An overnight charge covers the next working day.",
+        a: "It plugs into single-phase 220 V. A full charge takes about 6.5 hours according to the manufacturer. An overnight charge covers the next working day.",
       },
       {
         q: "What warranty does it have?",
         a: "12-month factory warranty from delivery, covering motor, controller, drivetrain, battery (total failure or capacity below 80 %), body, brakes, suspension, electrical parts, chargers and paint. Wear parts and damage from impacts or lack of maintenance are not covered. Spare parts in Argentina.",
+      },
+      {
+        q: "What colours are available?",
+        a: "City 7500 in orange, Cargo 7500 open box in blue and Cargo 7500 van in white. Other colours on request. Ask on WhatsApp what is in stock.",
+      },
+      {
+        q: "Can it be used in the rain?",
+        a: "Yes. The motor is IP67 rated against dust and water. Don't drive when the water is above the wheel axle.",
+      },
+      {
+        q: "What driving licence is needed?",
+        a: "Each municipality sets it according to the vehicle category. We help you find out what yours requires.",
       },
       {
         q: "Do you ship outside Córdoba?",

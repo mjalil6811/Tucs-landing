@@ -5,7 +5,7 @@
  * Marcadores entre llaves ({brand}, {partner}, {model}…) se completan con fill()
  * de lib/i18n/format.ts. No escribir datos de contacto acá: van en lib/brand.ts.
  */
-import type { Interest, InvestorModelId, UseCaseId } from "@/lib/content";
+import type { Interest, InvestorModelId, UseCaseId, VehicleModelId } from "@/lib/content";
 
 export const es = {
   meta: {
@@ -31,7 +31,7 @@ export const es = {
     links: [
       { label: "Casos de uso", anchor: "casos-de-uso" },
       { label: "Invertí", anchor: "invertir" },
-      { label: "El vehículo", anchor: "el-vehiculo" },
+      { label: "Modelos", anchor: "el-vehiculo" },
       { label: "Para ciudades", anchor: "para-ciudades" },
       { label: "Preguntas", anchor: "faq" },
     ],
@@ -64,9 +64,9 @@ export const es = {
 
   useCases: {
     eyebrow: "CASOS DE USO",
-    title: "Un vehículo. Muchos trabajos.",
+    title: "Tres modelos. Muchos trabajos.",
     subtitle:
-      "El mismo triciclo eléctrico resuelve transporte de pasajeros, reparto y carga liviana. Vos elegís para qué.",
+      "Pasajeros, reparto o carga liviana: hay un modelo EVOTUC para cada trabajo. Vos elegís para qué.",
     swipeHint: "Deslizá para ver más",
     items: [
       {
@@ -102,7 +102,7 @@ export const es = {
         title: "Ciudades y operadores",
         copy: "Abrí una ciudad con un modelo ya probado, junto a GOU.",
         cta: "Operar en mi ciudad",
-        alt: "Minicab eléctrico para operación en ciudades",
+        alt: "Triciclo eléctrico EVOTUC City 7500 para operación en ciudades",
       },
       {
         id: "turismo",
@@ -225,24 +225,80 @@ export const es = {
   },
 
   vehicle: {
-    eyebrow: "EL VEHÍCULO",
-    title: "Diseñado para trabajar todos los días.",
+    eyebrow: "LOS MODELOS",
+    title: "Tres modelos. Una misma base para trabajar todos los días.",
+    subtitle:
+      "Pasajeros, carga o reparto: los tres comparten motor de 7,5 kW, batería de litio de 76,8 V / 168 Ah y eje diferencial integrado.",
+    tabsLabel: "Elegí un modelo",
     modelLabel: "MODELO",
-    imageAlt: "Triciclo eléctrico EVOTUC City 7500, modelo SANDI SD7500, vista trasera 3/4",
-    photoNote: "Foto de catálogo del fabricante · la unidad EVOTUC puede variar en detalles",
-    features: ["3 pasajeros", "Eje diferencial integrado", "Frenos hidráulicos", "Componentes IP67"],
-    specs: [
-      { label: "Autonomía", value: "221", unit: "km" },
-      { label: "Velocidad máx.", value: "72", unit: "km/h" },
-      { label: "Potencia", value: "7,5", unit: "kW · 72V" },
-      { label: "Capacidad", value: "3", unit: "pasajeros" },
-      { label: "Batería litio", value: "76,8V / 168", unit: "Ah" },
-      { label: "Pendiente máx.", value: "≥ 35", unit: "%" },
-      { label: "Frenos", value: "Hidráulicos", unit: "20 m" },
-      { label: "Controlador", value: "Smart 72V", unit: "IP67" },
-    ],
-    download: "Descargar ficha técnica (PDF)",
-    downloadNote: "Ficha técnica oficial del fabricante SANDI (en español).",
+    photoLabel: "Ver foto",
+    photoNote: "Fotos del fabricante · la unidad EVOTUC puede variar en detalles",
+    cta: "Cotizar",
+    specsNote: "Datos del fabricante (Langfang Sandi). La autonomía varía según la carga, la velocidad y el uso.",
+    models: [
+      {
+        id: "city",
+        tab: "City 7500",
+        name: "EVOTUC City 7500",
+        tagline: "Triciclo eléctrico para 3 pasajeros. Ideal para transporte urbano, turismo y paseos.",
+        alt: "Triciclo eléctrico de pasajeros EVOTUC City 7500, color naranja",
+        features: ["3 pasajeros", "Eje diferencial integrado", "Frenos hidráulicos", "Motor IP67"],
+        specs: [
+          { label: "Autonomía", value: "160", unit: "km a 50 km/h" },
+          { label: "Velocidad máx.", value: "72", unit: "km/h" },
+          { label: "Potencia", value: "7,5", unit: "kW · 72V" },
+          { label: "Capacidad", value: "3", unit: "pasajeros" },
+          { label: "Batería litio", value: "76,8V / 168", unit: "Ah" },
+          { label: "Pendiente máx.", value: "≥ 35", unit: "%" },
+          { label: "Tiempo de carga", value: "6,5", unit: "h" },
+          { label: "Frenos", value: "Hidráulicos" },
+        ],
+      },
+      {
+        id: "caja",
+        tab: "Cargo caja abierta",
+        name: "EVOTUC Cargo 7500 · Caja abierta",
+        tagline: "Triciclo eléctrico de carga con caja abierta de 1,70 × 1,20 m y hasta 600 kg de carga útil.",
+        alt: "Triciclo eléctrico de carga EVOTUC Cargo 7500 con caja abierta, color azul",
+        features: ["Caja 1,70 × 1,20 m", "Eje diferencial integrado", "Frenos hidráulicos", "Motor IP67"],
+        specs: [
+          { label: "Autonomía", value: "140", unit: "km con carga completa" },
+          { label: "Velocidad máx.", value: "60", unit: "km/h" },
+          { label: "Potencia", value: "7,5", unit: "kW · 72V" },
+          { label: "Carga útil", value: "600", unit: "kg" },
+          { label: "Batería litio", value: "76,8V / 168", unit: "Ah" },
+          { label: "Pendiente máx.", value: "≥ 35", unit: "%" },
+          { label: "Tiempo de carga", value: "6,5", unit: "h" },
+          { label: "Medidas", value: "3.175 × 1.470", unit: "× 1.825 mm" },
+        ],
+      },
+      {
+        id: "furgon",
+        tab: "Cargo furgón",
+        name: "EVOTUC Cargo 7500 · Furgón",
+        tagline: "Furgón eléctrico cerrado para reparto y última milla, con hasta 500 kg de carga útil.",
+        alt: "Furgón eléctrico EVOTUC Cargo 7500 con caja cerrada, color blanco",
+        features: ["Caja cerrada", "Eje diferencial integrado", "Frenos hidráulicos", "Motor y controlador IP67"],
+        specs: [
+          { label: "Autonomía", value: "140", unit: "km con carga completa" },
+          { label: "Velocidad máx.", value: "60", unit: "km/h" },
+          { label: "Potencia", value: "7,5", unit: "kW · 72V" },
+          { label: "Carga útil", value: "500", unit: "kg" },
+          { label: "Batería litio", value: "76,8V / 168", unit: "Ah" },
+          { label: "Pendiente máx.", value: "≥ 35", unit: "%" },
+          { label: "Tiempo de carga", value: "6,5", unit: "h" },
+          { label: "Frenos", value: "Hidráulicos" },
+        ],
+      },
+    ] as {
+      id: VehicleModelId;
+      tab: string;
+      name: string;
+      tagline: string;
+      alt: string;
+      features: string[];
+      specs: { label: string; value: string; unit?: string }[];
+    }[],
   },
 
   cities: {
@@ -277,15 +333,27 @@ export const es = {
       },
       {
         q: "¿Cuál es la autonomía real?",
-        a: "El fabricante certifica 221 km de autonomía por carga para el EVOTUC City 7500, con una batería de litio ferrofosfato (LiFePO₄) de 76,8 V / 168 Ah (12,9 kWh). En uso urbano real (arranques, paradas y carga variable) el rango efectivo puede variar según la operación, pero está dimensionada para cubrir una jornada completa de servicio con una sola carga.",
+        a: "Según el fabricante, el City 7500 hace hasta 160 km por carga a 50 km/h, y los Cargo 7500 (caja abierta y furgón) 140 km con carga completa. Los tres usan una batería de litio de 76,8 V / 168 Ah (12,9 kWh). En uso real (arranques, paradas y carga variable) el rango depende de la operación, pero alcanza para una jornada completa de trabajo con una sola carga.",
       },
       {
         q: "¿Cuánto tarda y cómo se carga?",
-        a: "Se conecta a 220 V monofásico. Con el cargador estándar, la carga completa tarda unas 5 horas (de 20 % a 80 %, 3 horas). Con el cargador rápido de 3.000 W, 2 horas. Una carga de noche cubre la jornada siguiente.",
+        a: "Se conecta a 220 V monofásico. La carga completa tarda unas 6,5 horas según el fabricante. Una carga de noche cubre la jornada siguiente.",
       },
       {
         q: "¿Qué garantía tiene?",
         a: "12 meses de garantía de fábrica desde la entrega, en motor, controlador, transmisión, batería (falla total o capacidad por debajo del 80 %), carrocería, frenos, suspensión, parte eléctrica, cargadores y pintura. No cubre piezas de desgaste ni daños por golpes o falta de mantenimiento. Repuestos en el país.",
+      },
+      {
+        q: "¿Qué colores hay?",
+        a: "City 7500 en naranja, Cargo 7500 caja abierta en azul y Cargo 7500 furgón en blanco. Otros colores, a pedido. Consultá qué hay en stock por WhatsApp.",
+      },
+      {
+        q: "¿Se puede usar con lluvia?",
+        a: "Sí. El motor tiene protección IP67 contra polvo y agua. No circules cuando el agua supere el eje de las ruedas.",
+      },
+      {
+        q: "¿Qué licencia hace falta para manejarlo?",
+        a: "La define cada municipio según la categoría del vehículo. Te ayudamos a averiguar qué pide el tuyo.",
       },
       {
         q: "¿Envían al interior?",
