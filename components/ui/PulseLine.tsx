@@ -5,31 +5,15 @@ import { useReducedMotion } from "framer-motion";
 /**
  * ELEMENTO SIGNATURE de EVOTUC: "el pulso eléctrico / el silencio".
  * El tuk-tuk eléctrico ya no hace "tuk-tuk": va en silencio. Esta onda de pulso
- * en lima recorre la página (hero y divisores de sección).
+ * en lima se usa en los divisores de sección (ver SectionDivider).
  *
  * Respeta prefers-reduced-motion: si está activo, muestra la línea estática.
  */
-export default function PulseLine({
-  className = "",
-  color = "rgb(var(--color-volt))",
-  strokeWidth = 3,
-  /** "subtle" para divisores, "active" para hero/calculadora (más amplitud). */
-  variant = "subtle",
-  ariaHidden = true,
-}: {
-  className?: string;
-  color?: string;
-  strokeWidth?: number;
-  variant?: "subtle" | "active";
-  ariaHidden?: boolean;
-}) {
-  const reduce = useReducedMotion();
+const PATH = "M0,20 L160,20 180,12 200,28 220,20 380,20 400,12 420,28 440,20 600,20";
+const COLOR = "rgb(var(--color-volt))";
 
-  // Trazado de onda: zona plana (silencio) + un latido (pulso) + plano.
-  const path =
-    variant === "active"
-      ? "M0,20 L120,20 150,20 165,6 180,34 195,20 210,20 240,20 255,8 270,32 285,20 600,20"
-      : "M0,20 L160,20 180,12 200,28 220,20 380,20 400,12 420,28 440,20 600,20";
+export default function PulseLine({ className = "" }: { className?: string }) {
+  const reduce = useReducedMotion();
 
   return (
     <svg
@@ -37,16 +21,15 @@ export default function PulseLine({
       viewBox="0 0 600 40"
       fill="none"
       preserveAspectRatio="none"
-      role={ariaHidden ? "presentation" : "img"}
-      aria-hidden={ariaHidden}
+      aria-hidden="true"
     >
       {/* Base tenue para dar continuidad a la línea. */}
-      <path d={path} stroke={color} strokeOpacity="0.25" strokeWidth={strokeWidth} />
+      <path d={PATH} stroke={COLOR} strokeOpacity="0.25" strokeWidth={3} />
       {/* Pulso animado que "viaja" a lo largo de la línea. */}
       <path
-        d={path}
-        stroke={color}
-        strokeWidth={strokeWidth}
+        d={PATH}
+        stroke={COLOR}
+        strokeWidth={3}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeDasharray="60 540"

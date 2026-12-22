@@ -2,30 +2,30 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { faqs } from "@/lib/content";
+import type { Dictionary } from "@/lib/i18n";
 import { ChevronIcon } from "@/components/ui/Icons";
 import Reveal from "@/components/ui/Reveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 
-export default function FAQ() {
+export default function FAQ({ t }: { t: Dictionary["faq"] }) {
   const [open, setOpen] = useState<number | null>(0);
   const reduce = useReducedMotion();
 
   return (
-    <section id="faq" className="py-20 sm:py-28">
+    <section id="faq" aria-labelledby="faq-title" className="bg-white/60 py-20 sm:py-28">
       <div className="container-evotuc max-w-3xl">
-        <Reveal>
-          <p className="eyebrow text-center">PREGUNTAS FRECUENTES</p>
-          <h2 className="mt-3 text-center font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Lo que necesitás saber.
-          </h2>
-        </Reveal>
+        <SectionHeader id="faq-title" center eyebrow={t.eyebrow} title={t.title} />
 
         <div className="mt-12 space-y-3">
-          {faqs.map((faq, i) => {
+          {t.items.map((faq, i) => {
             const isOpen = open === i;
             return (
-              <Reveal as="div" key={faq.q} delay={i * 0.04}>
-                <div className="overflow-hidden rounded-2xl border border-ink/10 bg-white">
+              <Reveal key={faq.q} delay={i * 0.04}>
+                <div
+                  className={`overflow-hidden rounded-2xl border bg-white transition-colors ${
+                    isOpen ? "border-primary/30 shadow-soft" : "border-ink/10"
+                  }`}
+                >
                   <h3>
                     <button
                       type="button"

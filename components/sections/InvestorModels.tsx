@@ -1,15 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import {
-  investorSection,
-  investorModels,
-  type InvestorModel,
-} from "@/lib/content";
+import { investorInterest, type InvestorModelId } from "@/lib/content";
+import type { Dictionary } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/brand";
 import { CheckIcon, BoltIcon, CityIcon, FleetIcon } from "@/components/ui/Icons";
 import Reveal from "@/components/ui/Reveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { trackEvent } from "@/lib/analytics";
+import { contactHref, goToContact } from "@/lib/contact";
 
 const whyNowIcons = [BoltIcon, CityIcon, FleetIcon];
 
@@ -24,7 +23,7 @@ type CardTheme = {
   cta: string;
 };
 
-const cardTheme: Record<InvestorModel["id"], CardTheme> = {
+const cardTheme: Record<InvestorModelId, CardTheme> = {
   compra: {
     card: "border border-ink/15 bg-white",
     badge: "bg-ink/10 text-ink/70",
@@ -57,7 +56,7 @@ const cardTheme: Record<InvestorModel["id"], CardTheme> = {
   },
 };
 
-function ctaEventName(id: InvestorModel["id"]): string {
+function ctaEventName(id: InvestorModelId): string {
   return id === "compra" ? "cta_compra_directa_click" : `cta_${id}_partner_click`;
 }
 
@@ -66,13 +65,12 @@ function ctaEventName(id: InvestorModel["id"]): string {
  * / de generación de leads: sin cifras, sin rentabilidades, sin nombres de
  * fabricantes. El detalle de cada modelo se da en una reunión, no acá.
  */
-export default function InvestorModels() {
-  const [activeTab, setActiveTab] = useState<InvestorModel["id"]>(
-    investorModels[0].id,
-  );
+export default function InvestorModels({ t }: { t: Dictionary["investor"] }) {
+  const investorModels = t.models;
+  const [activeTab, setActiveTab] = useState<InvestorModelId>(investorModels[0].id);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  function focusTab(id: InvestorModel["id"]) {
+  function focusTab(id: InvestorModelId) {
     setActiveTab(id);
     tabRefs.current[id]?.focus();
   }
@@ -88,18 +86,10 @@ export default function InvestorModels() {
   }
 
   return (
-    <section id="invertir" className="py-20 sm:py-28">
+    <section id="invertir" aria-labelledby="invertir-title" className="bg-white/60 py-20 sm:py-28">
       <div className="container-evotuc">
         {/* Encabezado */}
-        <Reveal>
-          <p className="eyebrow">{investorSection.eyebrow}</p>
-          <h2 className="mt-3 max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-            {investorSection.title}
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted">
-            {investorSection.subtitle}
-          </p>
-        </Reveal>
+        <SectionHeader id="invertir-title" eyebrow={t.eyebrow} title={t.title} subtitle={t.subtitle} />
 
         {/* Tarjetas: Compra directa / Fleet Partner / City Partner */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -136,8 +126,11 @@ export default function InvestorModels() {
                   </p>
 
                   <a
-                    href={`?interes=${model.id === "compra" ? "vehiculos" : model.id}#contacto`}
-                    onClick={() => trackEvent(ctaEventName(model.id))}
+                    href={contactHref(investorInterest[model.id])}
+                    onClick={(e) => {
+                      trackEvent(ctaEventName(model.id));
+                      goToContact(e, investorInterest[model.id]);
+                    }}
                     className={`mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-2xl px-5 py-3 text-center font-semibold transition-all hover:-translate-y-0.5 ${theme.cta}`}
                   >
                     {model.ctaLabel}
@@ -150,11 +143,11 @@ export default function InvestorModels() {
 
         {/* Cómo funciona — tabs */}
         <Reveal as="div" className="mt-16">
-          <h3 className="font-display text-2xl font-bold">Cómo funciona</h3>
+          <h3 className="font-display text-2xl font-bold">{t.howItWorks.title}</h3>
 
           <div
             role="tablist"
-            aria-label="Cómo funciona cada modelo"
+            aria-label={t.howItWorks.tabsLabel}
             className="mt-5 inline-flex flex-wrap rounded-2xl border border-ink/10 bg-white p-1"
           >
             {investorModels.map((model) => (
@@ -208,17 +201,15 @@ export default function InvestorModels() {
 
         {/* Comparativa rápida: Fleet Partner vs. City Partner */}
         <Reveal as="div" className="mt-16">
-          <h3 className="font-display text-2xl font-bold">Fleet Partner vs. City Partner</h3>
+          <h3 className="font-display text-2xl font-bold">{t.comparison.title}</h3>
 
           {/* Desktop / tablet: tabla real */}
           <table className="mt-6 hidden w-full border-collapse overflow-hidden rounded-2xl text-left md:table">
-            <caption className="sr-only">
-              Comparativa cualitativa entre Fleet Partner y City Partner
-            </caption>
+            <caption className="sr-only">{t.comparison.caption}</caption>
             <thead>
               <tr className="bg-ink text-paper">
                 <th scope="col" className="p-4 font-mono text-xs uppercase tracking-wider">
-                  <span className="sr-only">Categoría</span>
+                  <span className="sr-only">{t.comparison.category}</span>
                 </th>
                 <th scope="col" className="p-4 font-display text-lg">
                   Fleet Partner
@@ -229,8 +220,8 @@ export default function InvestorModels() {
               </tr>
             </thead>
             <tbody>
-              {investorSection.comparison.rows.map((row, i) => (
-                <tr key={row.label} className={i % 2 ? "bg-violet-50/60" : "bg-white"}>
+              {t.comparison.rows.map((row, i) => (
+                <tr key={row.label} className={i % 2 ? "bg-primary/5" : "bg-white"}>
                   <th scope="row" className="p-4 font-semibold text-ink/70">
                     {row.label}
                   </th>
@@ -243,7 +234,7 @@ export default function InvestorModels() {
 
           {/* Mobile: tarjetas apiladas, sin scroll horizontal */}
           <div className="mt-6 space-y-4 md:hidden">
-            {investorSection.comparison.rows.map((row) => (
+            {t.comparison.rows.map((row) => (
               <div key={row.label} className="rounded-2xl border border-ink/10 bg-white p-5">
                 <p className="font-mono text-xs uppercase tracking-wider text-muted">
                   {row.label}
@@ -265,9 +256,9 @@ export default function InvestorModels() {
 
         {/* ¿Por qué ahora? */}
         <Reveal as="div" className="mt-16">
-          <h3 className="font-display text-2xl font-bold">¿Por qué ahora?</h3>
+          <h3 className="font-display text-2xl font-bold">{t.whyNow.title}</h3>
           <div className="mt-6 grid gap-5 sm:grid-cols-3">
-            {investorSection.whyNow.map((item, i) => {
+            {t.whyNow.items.map((item, i) => {
               const Icon = whyNowIcons[i];
               return (
                 <div key={item} className="rounded-2xl border border-ink/10 bg-white p-6">
@@ -284,10 +275,10 @@ export default function InvestorModels() {
         {/* CTA de cierre */}
         <Reveal as="div" className="mt-16 rounded-3xl bg-brand-gradient p-8 text-center sm:p-12">
           <h3 className="font-display text-2xl font-bold text-paper sm:text-3xl">
-            {investorSection.closing.title}
+            {t.closing.title}
           </h3>
           <p className="mx-auto mt-3 max-w-xl text-paper/85">
-            {investorSection.closing.copy}
+            {t.closing.copy}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
@@ -295,23 +286,23 @@ export default function InvestorModels() {
               onClick={() => trackEvent("cta_inversores_hablemos_click")}
               className="btn-volt"
             >
-              {investorSection.closing.ctaPrimary}
+              {t.closing.ctaPrimary}
             </a>
             <a
-              href={whatsappLink(investorSection.closing.whatsappMessage)}
+              href={whatsappLink(t.closing.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("cta_inversores_whatsapp_click")}
               className="btn-ghost-dark"
             >
-              {investorSection.closing.ctaWhatsapp}
+              {t.closing.ctaWhatsapp}
             </a>
           </div>
         </Reveal>
 
         {/* Aviso legal */}
         <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-muted">
-          {investorSection.legal}
+          {t.legal}
         </p>
       </div>
     </section>

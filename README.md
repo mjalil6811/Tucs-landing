@@ -1,78 +1,132 @@
-# EVOTUC — Landing de movilidad eléctrica
+# EVOTUC · Landing
 
-Landing page de alta conversión para **EVOTUC** (marca comercial de **MALER S.A.S.**), importadora y comercializadora oficial de movilidad eléctrica en Argentina, aliado de **GOU**.
+Landing de alta conversión para **EVOTUC** (marca comercial de **GALPEDAL 2000 S.A.S.**, CUIT 30-71905600-4),
+importadora y comercializadora de movilidad eléctrica en Argentina, aliada de
+**GOU**. El objetivo del sitio es **generar consultas calificadas** (formulario →
+WhatsApp) de compradores, flotas e inversores.
 
-Construida con **Next.js 14 (App Router) + TypeScript + Tailwind CSS + Framer Motion**. Mobile-first, accesible (AA) y lista para deploy en Vercel.
-
----
+> *Movilidad eléctrica que mueve tu negocio sin contaminar.*
 
 ## Stack
 
-- **Next.js 14** (App Router) + **TypeScript**
-- **Tailwind CSS** (tokens vía CSS variables)
-- **Framer Motion** (reveals, contadores, pulso animado; respeta `prefers-reduced-motion`)
-- Fuentes **self-hosted** vía `next/font`: Bricolage Grotesque (display), Inter (texto), Space Mono (datos/eyebrows)
-- SEO técnico: metadata, Open Graph, favicon, `sitemap.xml`, `robots.txt`, JSON-LD
-- Analytics: **GA4 + Meta Pixel** con eventos en cada CTA (ver `lib/analytics.ts`)
+**Next.js 14 (App Router) + TypeScript + Tailwind CSS + Framer Motion.** Todas
+las páginas se generan estáticas en el build. Se publica en **Vercel**: un push
+a `main` es producción.
 
-## Cómo correr
+**Idiomas:** español en la raíz (`/`, `/privacidad`) e inglés bajo `/en`
+(`/en`, `/en/privacidad`). El selector del menú cambia de idioma manteniendo la
+página y la sección.
+
+```
+middleware.ts           → Sirve el español en la raíz (internamente /es) y redirige /es/… → /…
+app/
+  [lang]/layout.tsx     → <html lang>, fuentes, SEO + hreflang, Navbar + Footer + WhatsApp
+  [lang]/page.tsx       → Home: orden de las secciones
+  [lang]/privacidad/    → Política de privacidad
+  [lang]/opengraph-image.tsx → Imagen para redes, una por idioma (PNG generado en el build)
+  [lang]/not-found.tsx  → 404 con el diseño del sitio
+  apple-icon.tsx, robots.ts, sitemap.ts, globals.css
+components/
+  layout/               → Navbar (con selector de idioma), Footer, Logo, WhatsAppButton, Analytics
+  sections/             → Una sección de la home = un componente; recibe sus textos por la prop `t`
+  ui/                   → SectionHeader, Reveal, Counter, Icons, PulseLine, SectionDivider
+lib/
+  i18n/es.ts, en.ts     → TODOS los textos del sitio, uno por idioma (mismas claves)
+  i18n/config.ts        → Idiomas y helpers de rutas (localePath, homeAnchor)
+  brand.ts              → Marca, contacto, razón social, redes, IDs de tracking, colores
+  content.ts            → Datos que no dependen del idioma: modelo, números, imágenes, códigos
+  contact.ts            → CTA que llevan al formulario con un interés preseleccionado
+  analytics.ts          → trackEvent() → GA4 + Meta Pixel
+public/
+  favicon.svg, ficha-tecnica.pdf
+  images/               → Fotos (evotuc-*.jpg) · images/catalogo/ → PNG con fondo transparente
+```
+
+## Cómo se agrega algo (para escalar sin romper)
+
+| Quiero… | Dónde |
+|---|---|
+| Cambiar un texto o una pregunta frecuente | `lib/i18n/es.ts` **y** `lib/i18n/en.ts` |
+| Cambiar teléfono, email, redes o razón social | `lib/brand.ts` |
+| Cambiar un número, foto o código (no texto) | `lib/content.ts` |
+| Agregar una sección a la home | Textos en `lib/i18n/es.ts` + `en.ts` → componente en `components/sections/` (usar `SectionHeader`) → ubicarla en `app/[lang]/page.tsx` |
+| Agregar un ítem al menú | `nav.links` en los dos diccionarios (header, menú mobile y footer) |
+| Agregar una página nueva | `app/[lang]/<ruta>/page.tsx` (hereda Navbar/Footer) + sumarla en `app/sitemap.ts` |
+| Sumar un idioma | `lib/i18n/config.ts` (`locales`) + diccionario nuevo + registrarlo en `lib/i18n/index.ts` + regla en `middleware.ts` |
+| Un botón que lleve al formulario con algo elegido | `contactHref(valor)` + `goToContact(e, valor)` de `lib/contact.ts` |
+| Medir un click | `trackEvent("nombre_evento", { ... })` de `lib/analytics.ts` |
+
+Reglas:
+
+- **No escribir texto en los componentes**: todo va en los diccionarios. Si falta una clave en `en.ts`, TypeScript da error.
+- **No hardcodear** datos de marca ni de contacto: siempre desde `lib/brand.ts`.
+- **No mostrar precios.** Todos los CTA de producto son "Cotizar" → `#contacto`.
+- Colores: si cambian, editar `lib/brand.ts` **y** `app/globals.css` (`:root`).
+
+## Decisiones tomadas
+
+| Variable | Decisión |
+|---|---|
+| Público | Compradores (B2C y B2B), flotas, operadores de ciudad e inversores |
+| CTA principal | Formulario de contacto que abre **WhatsApp** con el mensaje armado (o Formspree, si se configura) |
+| Alcance | Landing de una sola página + política de privacidad, en español e inglés |
+| Inversores (`#invertir`) | Sin cifras, sin rentabilidades ni nombres de fabricantes. El detalle se da en una reunión |
+| Fotos del vehículo | Catálogo del fabricante, marcadas como ilustrativas hasta tener fotos propias |
+
+## Datos de contacto (fuente de verdad: `lib/brand.ts`)
+
+| Dato | Valor |
+|---|---|
+| Razón social | GALPEDAL 2000 S.A.S. · CUIT `30-71905600-4` (`legalName`, `cuit`) |
+| WhatsApp | `+54 9 351 390 2753` (`whatsapp: "5493513902753"`) |
+| Email | `info@evotuc.com` |
+| Dominio | `https://evotuc.com.ar` |
+| Dirección | Pulv. Soldado Ramón Cabrera, Córdoba Capital |
+| Redes | Todavía no existen: vacías en `social` (se ocultan solas) |
+
+## Tracking y formulario
+
+**GA4 y Meta Pixel** se activan con variables de entorno, sin tocar código
+(ver `.env.example`):
+
+| Variable | Dónde se saca |
+|---|---|
+| `NEXT_PUBLIC_GA4_ID` | Google Analytics → Admin → Flujos de datos → ID de medición (`G-…`) |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Meta → Administrador de eventos → ID del conjunto de datos |
+
+En producción se cargan en **Vercel → Settings → Environment Variables**
+(Production) y se hace un redeploy. En local, en `.env.local`.
+
+Eventos que ya se envían (`lib/analytics.ts`): `Lead` al enviar el formulario,
+`Contact` al tocar el WhatsApp flotante, y eventos custom por cada CTA
+(`cta_cotizar`, `cta_caso_de_uso`, `cta_fleet_partner_click`, `descarga_ficha`, …).
+
+El formulario usa WhatsApp; para recibirlo por email, pegar un endpoint de
+Formspree en `lib/brand.ts` → `integrations.formspreeEndpoint`.
+La política de privacidad lista solos los servicios activos.
+
+## Pendientes / a confirmar antes de escalar
+
+1. **Dominio vs. email** → el sitio usa `evotuc.com.ar` pero el email es `@evotuc.com`. Confirmar cuál es el correcto.
+2. **Redes sociales** → crear las cuentas y pegar las URL en `lib/brand.ts` → `social`.
+3. **Dirección** → verificar abreviatura, altura y CP (`TODO` en `lib/brand.ts`); que coincida con la sede social de GALPEDAL.
+4. **Tracking** → cargar `NEXT_PUBLIC_GA4_ID` y `NEXT_PUBLIC_META_PIXEL_ID` en Vercel.
+5. **Testimonios** → la sección queda oculta hasta cargar testimonios reales en `proof.testimonials` (los dos diccionarios).
+6. **Política de privacidad** → texto base; hacerla revisar por un asesor legal (la versión en inglés aclara que prevalece la española).
+7. **Inglés** → traducción propia; conviene que la revise alguien nativo antes de hacer campañas en inglés. La ficha técnica (PDF) está solo en español.
+
+## Desarrollo local
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # build de producción
-npm start           # servir build
-npm run lint         # lint
+npm run dev         # http://localhost:3000
+npm run typecheck   # tipos
+npm run lint        # lint
+npm run build       # build de producción
 ```
 
-## Personalización rápida (swap de marca)
+## Deploy
 
-Todo el branding está centralizado:
-
-- **`lib/brand.ts`** → nombre, contacto, WhatsApp, redes, dominio, integraciones (Formspree/GA4/Pixel) y **paleta de color**.
-- **`app/globals.css`** (`:root`) → mismas variables de color para Tailwind.
-- **`lib/content.ts`** → todo el copy y datos (casos de uso, specs del vehículo, modelos de inversión, FAQ, stats, testimonios). Es la única fuente de contenido: no hardcodear textos en los componentes.
-
-Para cambiar el **nombre de la marca** en todo el sitio: editá `brand.name` en `lib/brand.ts`.
-
-### Conectar formularios y tracking
-
-En `lib/brand.ts` → `integrations`:
-
-```ts
-integrations: {
-  formspreeEndpoint: "https://formspree.io/f/xxxx", // o "" para abrir WhatsApp
-  ga4Id: "G-XXXXXXXXXX",                            // o "" para desactivar
-  metaPixelId: "1234567890",                        // o "" para desactivar
-}
-```
-
-- Si `formspreeEndpoint` está vacío, el formulario abre **WhatsApp** con el mensaje prearmado.
-- Si los IDs de analytics están vacíos, los scripts no se cargan (no rompe en dev).
-
-## Elemento signature
-
-**El pulso eléctrico / el silencio**: una onda en lima (`components/ui/PulseLine.tsx`) que recorre el hero y los divisores de sección. Representa que el triciclo eléctrico va en silencio.
-
-## Estructura
-
-```
-app/             layout, page, globals.css, sitemap, robots
-components/       Navbar, Logo, Analytics, WhatsAppButton
-  sections/       Hero, AllianceBar, UseCases, InvestorModels, Vehicle,
-                  Cities, SocialProof, FAQ, ContactCTA, Footer
-  ui/             PulseLine, Reveal, Counter, SectionDivider, Icons
-lib/             brand.ts (tokens), content.ts (copy), analytics.ts
-public/          favicon.svg, og.svg, ficha-tecnica.pdf, images/
-```
-
-## Notas de contenido
-
-- Specs reales del modelo **SANDI SD7500-KKDZK-1** ("EVOTUC City 7500"). **No se muestran precios** ("Cotizá").
-- EVOTUC es la **importadora**; es **aliado de GOU**. Las métricas de ciudades corresponden a la operación con GOU.
-- La sección de inversores (`components/sections/InvestorModels.tsx`, ancla `#invertir`) sigue reglas de contenido estrictas: sin cifras, sin rentabilidades ni nombres de fabricantes. El detalle de cada modelo se da en una reunión, no en la web.
-- `public/images/evotuc-city7500-*.{jpg,png}` son fotos de catálogo del fabricante, marcadas como ilustrativas en el sitio hasta contar con fotos propias de unidades EVOTUC.
-
-## Deploy en Vercel
-
-El repo despliega automáticamente a producción en cada push a `main` vía `.github/workflows/deploy-vercel.yml` (usa los secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID` y `VERCEL_PROJECT_ID` del repositorio). También se puede importar el proyecto directamente en Vercel (detecta Next.js automáticamente).
+`.github/workflows/deploy-vercel.yml` despliega a producción en cada push a
+`main` (secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`). Los
+headers de seguridad están en `next.config.mjs`.
