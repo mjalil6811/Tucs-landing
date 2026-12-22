@@ -315,7 +315,7 @@ export const en: Dictionary = {
       },
       {
         q: "What warranty does it have?",
-        a: "12-month factory warranty from delivery, covering motor, controller, drivetrain, battery (total failure or capacity below 80 %), body, brakes, suspension, electrical parts, chargers and paint. Wear parts and damage from impacts or lack of maintenance are not covered. Spare parts in Argentina.",
+        a: "12-month factory warranty from delivery, covering motor, controller, drivetrain, battery (total failure or capacity below 80 %), body, brakes, suspension, electrical parts, chargers and paint. Wear parts and damage from impacts or lack of maintenance are not covered. Spare parts in Argentina within 7 business days. Service at partner workshops: email info@evotuc.com to find the nearest one.",
       },
       {
         q: "What colours are available?",

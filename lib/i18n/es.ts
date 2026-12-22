@@ -341,7 +341,7 @@ export const es = {
       },
       {
         q: "¿Qué garantía tiene?",
-        a: "12 meses de garantía de fábrica desde la entrega, en motor, controlador, transmisión, batería (falla total o capacidad por debajo del 80 %), carrocería, frenos, suspensión, parte eléctrica, cargadores y pintura. No cubre piezas de desgaste ni daños por golpes o falta de mantenimiento. Repuestos en el país.",
+        a: "12 meses de garantía de fábrica desde la entrega, en motor, controlador, transmisión, batería (falla total o capacidad por debajo del 80 %), carrocería, frenos, suspensión, parte eléctrica, cargadores y pintura. No cubre piezas de desgaste ni daños por golpes o falta de mantenimiento. Repuestos en el país, en hasta 7 días hábiles. Service en talleres asociados: para saber cuál te queda más cerca, escribinos a info@evotuc.com.",
       },
       {
         q: "¿Qué colores hay?",
