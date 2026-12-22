@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { brand, whatsappLink } from "@/lib/brand";
-import { interests, isInterest, type Interest } from "@/lib/content";
+import { isInterest, type Interest } from "@/lib/content";
 import type { Dictionary } from "@/lib/i18n";
 import { fill } from "@/lib/i18n/format";
 import { INTEREST_EVENT } from "@/lib/contact";
@@ -23,13 +23,17 @@ const FIELD_ORDER: Field[] = ["nombre", "whatsapp", "ciudad"];
 export default function ContactCTA({
   t,
   privacyHref,
+  options,
 }: {
   t: Dictionary["contact"];
   privacyHref: string;
+  /** Opciones de "Me interesa" de esta página (lib/content: mainInterests / partnerInterests). */
+  options: readonly Interest[];
 }) {
+  const allowed = (value: string | null): value is Interest => isInterest(value) && options.includes(value);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
-  const [interes, setInteres] = useState<Interest>(interests[0]);
+  const [interes, setInteres] = useState<Interest>(options[0]);
   /** Link de WhatsApp para reintentar si el envío por endpoint falla. */
   const [fallbackUrl, setFallbackUrl] = useState("");
   const successRef = useRef<HTMLDivElement>(null);
@@ -37,16 +41,15 @@ export default function ContactCTA({
   // Preselección desde otros CTA: al cargar (?interes=fleet#contacto) o al
   // hacer click sin recargar (evento de lib/contact.ts).
   useEffect(() => {
-    const fromUrl = new URLSearchParams(window.location.search).get("interes");
-    if (isInterest(fromUrl)) setInteres(fromUrl);
-
-    const onSelect = (e: Event) => {
-      const value = (e as CustomEvent<string>).detail;
-      if (isInterest(value)) setInteres(value);
+    const pick = (value: string | null) => {
+      if (isInterest(value) && options.includes(value)) setInteres(value);
     };
+    pick(new URLSearchParams(window.location.search).get("interes"));
+
+    const onSelect = (e: Event) => pick((e as CustomEvent<string>).detail);
     window.addEventListener(INTEREST_EVENT, onSelect);
     return () => window.removeEventListener(INTEREST_EVENT, onSelect);
-  }, []);
+  }, [options]);
 
   // Al enviar, el foco pasa al mensaje de éxito (lectores de pantalla).
   useEffect(() => {
@@ -252,9 +255,9 @@ export default function ContactCTA({
                       name="interes"
                       className={`${fieldClass} border-ink/15 focus:border-primary`}
                       value={interes}
-                      onChange={(e) => isInterest(e.target.value) && setInteres(e.target.value)}
+                      onChange={(e) => allowed(e.target.value) && setInteres(e.target.value)}
                     >
-                      {interests.map((value) => (
+                      {options.map((value) => (
                         <option key={value} value={value}>
                           {t.interests[value]}
                         </option>

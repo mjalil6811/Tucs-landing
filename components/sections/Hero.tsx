@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { brand } from "@/lib/brand";
 import { vehicleModel, vehicleRangeKm } from "@/lib/content";
 import type { Dictionary } from "@/lib/i18n";
 import { trackEvent } from "@/lib/analytics";
@@ -22,17 +21,7 @@ export default function Hero({ t }: { t: Dictionary["hero"] }) {
       <div className="container-evotuc grid items-center gap-12 lg:grid-cols-2">
         {/* Columna texto */}
         <div>
-          <p className="eyebrow">
-            {t.eyebrow}{" "}
-            <a
-              href={brand.partner.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline-offset-2 hover:underline"
-            >
-              {brand.partner.name}
-            </a>
-          </p>
+          <p className="eyebrow">{t.eyebrow}</p>
 
           <h1 className="mt-4 text-balance font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
             {t.titleStart} <span className="text-brand-gradient">{t.titleHighlight}</span>

@@ -76,7 +76,7 @@ export function generateMetadata({ params }: Params): Metadata {
     metadataBase: new URL(brand.url),
     title: { default: title, template: `%s · ${brand.name}` },
     description: t.description,
-    keywords: [...t.keywords, brand.name, brand.partner.name],
+    keywords: [...t.keywords, brand.name],
     authors: [{ name: brand.name }],
     alternates: {
       canonical: localePath(params.lang, "/"),

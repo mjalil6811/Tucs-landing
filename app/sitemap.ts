@@ -6,6 +6,7 @@ import { languageAlternates } from "@/lib/i18n/seo";
 /** Páginas del sitio (sin idioma). Agregá acá cada página nueva. */
 const pages = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/socios", changeFrequency: "monthly", priority: 0.6 },
   { path: "/privacidad", changeFrequency: "yearly", priority: 0.2 },
 ] as const;
 

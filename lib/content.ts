@@ -51,13 +51,16 @@ export const interests = [
   "vehiculos",
   "flota",
   "delivery",
-  "operar_ciudad",
   "fleet",
   "city",
   "indefinido",
 ] as const;
 
 export type Interest = (typeof interests)[number];
+
+/** Opciones del formulario en cada página (la primera queda preseleccionada). */
+export const mainInterests = ["vehiculos", "flota", "delivery", "indefinido"] as const satisfies readonly Interest[];
+export const partnerInterests = ["fleet", "city", "vehiculos", "indefinido"] as const satisfies readonly Interest[];
 
 export function isInterest(value: string | null): value is Interest {
   return !!value && (interests as readonly string[]).includes(value);
@@ -74,7 +77,7 @@ export const useCaseMedia = {
   carga: { icon: "cargo", interest: "vehiculos", image: "/images/modelos/cargo-caja-abierta-1.jpg", fit: "cover" },
   // Foto con fondo (no recortada): llena la caja en vez de flotar en el medio.
   flotas: { icon: "fleet", interest: "flota", image: "/images/modelos/cargo-furgon-4.jpg", fit: "cover" },
-  ciudades: { icon: "city", interest: "operar_ciudad", image: "/images/modelos/city-7500-4.jpg", fit: "cover" },
+  ciudades: { icon: "city", interest: "flota", image: "/images/modelos/city-7500-4.jpg", fit: "cover" },
   turismo: { icon: "tourism", interest: "vehiculos", image: "/images/modelos/city-7500-3.jpg", fit: "cover" },
 } as const satisfies Record<
   string,
