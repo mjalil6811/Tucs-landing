@@ -20,7 +20,6 @@ export const vehicleRangeKm = 221;
  */
 export const interests = [
   "vehiculos",
-  "leasing",
   "flota",
   "delivery",
   "operar_ciudad",
@@ -67,9 +66,6 @@ export const investorInterest = {
 } as const satisfies Record<InvestorModelId, Interest>;
 
 /* ---------------------------- Ciudades y stats ----------------------------- */
-
-/** Parque EVOTUC en operación (en alianza con GOU). Etiquetas en el diccionario. */
-export const cityStatValues = [25, 100] as const;
 
 /** Stats de producto del modelo SD7500-KKDZK-1. Etiquetas en el diccionario. */
 export const productStats = [

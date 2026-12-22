@@ -32,9 +32,8 @@ export const brand = {
   whatsapp: "5493513902753",
   /** WhatsApp para mostrar al usuario. */
   whatsappDisplay: "+54 9 351 390 2753",
-  /** Dirección física (footer). */
-  // TODO VERIFICAR: abreviatura "Pulv.", altura y barrio/CP.
-  address: "Pulv. Soldado Ramón Cabrera, Córdoba Capital, Argentina",
+  /** Sede social de GALPEDAL 2000 S.A.S. según IPJ Córdoba (matrícula 44281-A). */
+  address: "Gay Lussac 7346, Villa Belgrano, Córdoba Capital, Argentina",
 
   /** Aliado de GOU. */
   partner: {
