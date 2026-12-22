@@ -13,22 +13,28 @@ WhatsApp) de compradores, flotas e inversores.
 las páginas se generan estáticas en el build. Se publica en **Vercel**: un push
 a `main` es producción.
 
+**Idiomas:** español en la raíz (`/`, `/privacidad`) e inglés bajo `/en`
+(`/en`, `/en/privacidad`). El selector del menú cambia de idioma manteniendo la
+página y la sección.
+
 ```
+middleware.ts           → Sirve el español en la raíz (internamente /es) y redirige /es/… → /…
 app/
-  layout.tsx            → <html>, fuentes, metadata SEO, Navbar + Footer + WhatsApp (todas las páginas)
-  page.tsx              → Home: orden de las secciones
-  privacidad/page.tsx   → Política de privacidad (/privacidad)
-  opengraph-image.tsx   → Imagen para compartir en redes (PNG generado en el build)
-  apple-icon.tsx        → Ícono de iPhone (PNG generado en el build)
-  robots.ts, sitemap.ts → Indexación
-  globals.css           → Tokens de color + clases base (botones, card, eyebrow)
+  [lang]/layout.tsx     → <html lang>, fuentes, SEO + hreflang, Navbar + Footer + WhatsApp
+  [lang]/page.tsx       → Home: orden de las secciones
+  [lang]/privacidad/    → Política de privacidad
+  [lang]/opengraph-image.tsx → Imagen para redes, una por idioma (PNG generado en el build)
+  [lang]/not-found.tsx  → 404 con el diseño del sitio
+  apple-icon.tsx, robots.ts, sitemap.ts, globals.css
 components/
-  layout/               → Navbar, Footer, Logo, WhatsAppButton, Analytics
-  sections/             → Una sección de la home = un componente
-  ui/                   → Piezas reutilizables: Reveal, Counter, Icons, PulseLine, SectionDivider
+  layout/               → Navbar (con selector de idioma), Footer, Logo, WhatsAppButton, Analytics
+  sections/             → Una sección de la home = un componente; recibe sus textos por la prop `t`
+  ui/                   → SectionHeader, Reveal, Counter, Icons, PulseLine, SectionDivider
 lib/
-  brand.ts              → FUENTE ÚNICA de marca: nombre, contacto, redes, IDs de tracking, colores
-  content.ts            → FUENTE ÚNICA de contenido: textos, listas, specs, FAQ, opciones del formulario
+  i18n/es.ts, en.ts     → TODOS los textos del sitio, uno por idioma (mismas claves)
+  i18n/config.ts        → Idiomas y helpers de rutas (localePath, homeAnchor)
+  brand.ts              → Marca, contacto, razón social, redes, IDs de tracking, colores
+  content.ts            → Datos que no dependen del idioma: modelo, números, imágenes, códigos
   contact.ts            → CTA que llevan al formulario con un interés preseleccionado
   analytics.ts          → trackEvent() → GA4 + Meta Pixel
 public/
@@ -40,17 +46,20 @@ public/
 
 | Quiero… | Dónde |
 |---|---|
-| Cambiar un texto, un spec o una pregunta frecuente | `lib/content.ts` |
-| Cambiar teléfono, email, redes o activar tracking | `lib/brand.ts` |
-| Agregar una sección a la home | Datos en `lib/content.ts` → componente en `components/sections/` → ubicarla en `app/page.tsx` |
-| Agregar un ítem al menú | `navLinks` en `lib/content.ts` (se propaga a header, menú mobile y footer). Usar `"/#ancla"` |
-| Agregar una página nueva | `app/<ruta>/page.tsx` (hereda Navbar/Footer) + sumarla en `app/sitemap.ts` |
+| Cambiar un texto o una pregunta frecuente | `lib/i18n/es.ts` **y** `lib/i18n/en.ts` |
+| Cambiar teléfono, email, redes o razón social | `lib/brand.ts` |
+| Cambiar un número, foto o código (no texto) | `lib/content.ts` |
+| Agregar una sección a la home | Textos en `lib/i18n/es.ts` + `en.ts` → componente en `components/sections/` (usar `SectionHeader`) → ubicarla en `app/[lang]/page.tsx` |
+| Agregar un ítem al menú | `nav.links` en los dos diccionarios (header, menú mobile y footer) |
+| Agregar una página nueva | `app/[lang]/<ruta>/page.tsx` (hereda Navbar/Footer) + sumarla en `app/sitemap.ts` |
+| Sumar un idioma | `lib/i18n/config.ts` (`locales`) + diccionario nuevo + registrarlo en `lib/i18n/index.ts` + regla en `middleware.ts` |
 | Un botón que lleve al formulario con algo elegido | `contactHref(valor)` + `goToContact(e, valor)` de `lib/contact.ts` |
 | Medir un click | `trackEvent("nombre_evento", { ... })` de `lib/analytics.ts` |
 
 Reglas:
 
-- **No hardcodear** datos de marca ni de contacto en componentes: siempre desde `lib/brand.ts`.
+- **No escribir texto en los componentes**: todo va en los diccionarios. Si falta una clave en `en.ts`, TypeScript da error.
+- **No hardcodear** datos de marca ni de contacto: siempre desde `lib/brand.ts`.
 - **No mostrar precios.** Todos los CTA de producto son "Cotizar" → `#contacto`.
 - Colores: si cambian, editar `lib/brand.ts` **y** `app/globals.css` (`:root`).
 
@@ -60,7 +69,7 @@ Reglas:
 |---|---|
 | Público | Compradores (B2C y B2B), flotas, operadores de ciudad e inversores |
 | CTA principal | Formulario de contacto que abre **WhatsApp** con el mensaje armado (o Formspree, si se configura) |
-| Alcance | Landing de una sola página + política de privacidad |
+| Alcance | Landing de una sola página + política de privacidad, en español e inglés |
 | Inversores (`#invertir`) | Sin cifras, sin rentabilidades ni nombres de fabricantes. El detalle se da en una reunión |
 | Fotos del vehículo | Catálogo del fabricante, marcadas como ilustrativas hasta tener fotos propias |
 
@@ -102,8 +111,9 @@ La política de privacidad lista solos los servicios activos.
 2. **Redes sociales** → crear las cuentas y pegar las URL en `lib/brand.ts` → `social`.
 3. **Dirección** → verificar abreviatura, altura y CP (`TODO` en `lib/brand.ts`); que coincida con la sede social de GALPEDAL.
 4. **Tracking** → cargar `NEXT_PUBLIC_GA4_ID` y `NEXT_PUBLIC_META_PIXEL_ID` en Vercel.
-5. **Testimonios** → la sección queda oculta hasta cargar testimonios reales en `lib/content.ts`.
-6. **Política de privacidad** → texto base; hacerla revisar por un asesor legal.
+5. **Testimonios** → la sección queda oculta hasta cargar testimonios reales en `proof.testimonials` (los dos diccionarios).
+6. **Política de privacidad** → texto base; hacerla revisar por un asesor legal (la versión en inglés aclara que prevalece la española).
+7. **Inglés** → traducción propia; conviene que la revise alguien nativo antes de hacer campañas en inglés. La ficha técnica (PDF) está solo en español.
 
 ## Desarrollo local
 

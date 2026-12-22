@@ -1,0 +1,399 @@
+/**
+ * Diccionario en INGLÉS. Tiene que tener las mismas claves que lib/i18n/es.ts
+ * (si falta o sobra algo, TypeScript da error).
+ */
+import type { Dictionary } from "./es";
+
+export const en: Dictionary = {
+  meta: {
+    title: "{brand} · Sustainable electric mobility for people, parcels and cargo",
+    description:
+      "We import and sell 100% electric vehicles for passengers, delivery and cargo in Argentina. Zero emissions, lower cost per kilometre and a model designed so the vehicle becomes yours. GOU partner.",
+    keywords: [
+      "electric tricycle",
+      "electric mobility Argentina",
+      "electric delivery vehicle",
+      "electric light cargo",
+      "electric vehicle importer",
+    ],
+    tagline: "Electric mobility that moves your business without polluting.",
+    og: {
+      alt: "{brand} · Electric mobility for passengers, delivery and cargo",
+      lines: ["Electric mobility to", "carry, deliver and work."],
+      footer: "Official importer · {partner} partner · 100% electric",
+    },
+  },
+
+  nav: {
+    links: [
+      { label: "Use cases", anchor: "casos-de-uso" },
+      { label: "Invest", anchor: "invertir" },
+      { label: "The vehicle", anchor: "el-vehiculo" },
+      { label: "For cities", anchor: "para-ciudades" },
+      { label: "FAQ", anchor: "faq" },
+    ],
+    cta: "Get a quote",
+    home: "Home",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    mainLabel: "Main navigation",
+    skip: "Skip to content",
+    language: { label: "Language", switchTo: "Ver en español" },
+  },
+
+  trustChips: ["100% electric", "UN38.3 certified", "Warranty and spare parts in Argentina"],
+
+  hero: {
+    eyebrow: "OFFICIAL IMPORTER · PARTNER OF",
+    titleStart: "Electric mobility to carry people, deliver and work",
+    titleHighlight: "without polluting.",
+    subtitle:
+      "We import and sell 100% electric vehicles for passengers, delivery and cargo. More output per trip, zero emissions and a model designed so the vehicle pays for itself and becomes yours.",
+    ctaPrimary: "Get a quote",
+    ctaSecondary: "See use cases",
+    imageAlt: "EVOTUC City 7500 electric tricycle, SANDI SD7500 model, front view",
+    modelLabel: "MODEL",
+    rangeBadge: "KM RANGE",
+    photoNote: "Manufacturer catalogue photo · EVOTUC units may differ in details",
+  },
+
+  alliance: { label: "In partnership with" },
+
+  useCases: {
+    eyebrow: "USE CASES",
+    title: "One vehicle. Many jobs.",
+    subtitle:
+      "The same electric tricycle handles passenger transport, deliveries and light cargo. You choose what for.",
+    swipeHint: "Swipe to see more",
+    items: [
+      {
+        id: "pasajeros",
+        title: "Passengers (B2C)",
+        copy: "Join as a driver and own your vehicle and your time, in partnership with GOU.",
+        cta: "I want to own one",
+        alt: "Electric passenger tricycle",
+      },
+      {
+        id: "delivery",
+        title: "Delivery and last mile",
+        copy: "Quiet, affordable, emission-free urban delivery. Ideal for shops, pharmacies and delivery apps.",
+        cta: "Equip my deliveries",
+        alt: "Electric van for delivery and last mile",
+      },
+      {
+        id: "carga",
+        title: "Light cargo",
+        copy: "Move goods around the city with no fuel and no emissions. Cargo versions available.",
+        cta: "See cargo version",
+        alt: "Electric light cargo tricycle",
+      },
+      {
+        id: "flotas",
+        title: "Fleets and companies (B2B)",
+        copy: "Equip your operation with vehicles, spare parts and support. Fleet financing available.",
+        cta: "Quote a fleet",
+        alt: "Fleet of EVOTUC electric vehicles",
+      },
+      {
+        id: "ciudades",
+        title: "Cities and operators",
+        copy: "Launch a city with a proven model. Up and running in about 90 days.",
+        cta: "Operate in my city",
+        alt: "Electric minicab for city operations",
+      },
+      {
+        id: "turismo",
+        title: "Tourism and tours",
+        copy: "Quiet, smoke-free electric city tours. Ideal for municipalities, hotels and tour operators.",
+        cta: "Add tourism",
+        alt: "Electric tricycle for tourism and tours",
+      },
+    ],
+  },
+
+  investor: {
+    eyebrow: "INVEST IN ELECTRIC MOBILITY",
+    title: "Join the electric fleet network that is already on the streets",
+    subtitle:
+      "Three ways to get into electric mobility: buy your own vehicle, invest in a fleet or bring the network to your city. Pick the one that fits you best.",
+    models: [
+      {
+        id: "compra",
+        badge: "For buyers",
+        title: "Direct purchase",
+        claim: "You buy your vehicle and it's yours from day one.",
+        copy: "Buy one or more vehicles and add them to your own operation or to the GOU network. You decide how to earn with your vehicle, backed by the brand and after-sales service.",
+        benefits: [
+          "You own the vehicle from day one",
+          "Join the GOU network or operate on your own",
+          "After-sales and spare parts with local support",
+        ],
+        idealFor: "Ideal for those who want to own their electric vehicle without depending on a third party.",
+        ctaLabel: "I want to buy a vehicle",
+        steps: [
+          { title: "Choose your vehicle", copy: "We advise you based on how you'll use it." },
+          { title: "Close the purchase", copy: "We handle delivery, paperwork and registration." },
+          { title: "Start operating", copy: "The vehicle is yours: run it yourself or add it to the GOU network." },
+        ],
+      },
+      {
+        id: "fleet",
+        badge: "For investors",
+        title: "Fleet Partner",
+        claim: "Your fleet, our operation.",
+        copy: "You invest in a fleet of electric vehicles and GOU takes care of everything else: drivers, maintenance, technology and day-to-day management. You share in the operation's results without being involved in daily operations.",
+        benefits: [
+          "A real, tangible asset",
+          "Operation fully handled by the team",
+          "Regular performance reports",
+        ],
+        idealFor: "Ideal for those looking to diversify into a concrete asset without running the business.",
+        ctaLabel: "I want to be a Fleet Partner",
+        steps: [
+          { title: "We talk", copy: "We understand your profile and put together a tailored proposal." },
+          { title: "We put the fleet on the street", copy: "We add the vehicles to GOU's operation." },
+          { title: "You follow the results", copy: "You receive regular updates on your fleet's performance." },
+        ],
+      },
+      {
+        id: "city",
+        badge: "For entrepreneurs",
+        title: "City Partner",
+        claim: "Bring the network to your city.",
+        copy: "Lead electric mobility in your city with a proven model. We provide the vehicles, the app, the brand and the know-how; you bring your local knowledge and build your own business.",
+        benefits: [
+          "Validated business model",
+          "Technology and brand from day one",
+          "Support during launch and operation",
+        ],
+        idealFor: "Ideal for entrepreneurs with local roots who want to build a business in their city.",
+        ctaLabel: "I want to be a City Partner",
+        steps: [
+          { title: "We analyse your city", copy: "We assess demand, regulation and potential." },
+          { title: "We prepare the launch", copy: "Fleet, drivers, app and commercial activation." },
+          { title: "You operate with backing", copy: "You run the local network with our ongoing support." },
+        ],
+      },
+    ],
+    howItWorks: { title: "How it works", tabsLabel: "How each model works" },
+    comparison: {
+      title: "Fleet Partner vs. City Partner",
+      caption: "Qualitative comparison between Fleet Partner and City Partner",
+      category: "Category",
+      rows: [
+        { label: "Your role", fleet: "Investor", city: "Local operator" },
+        { label: "Involvement", fleet: "Low", city: "High" },
+        { label: "What you bring", fleet: "Capital for the fleet", city: "Capital, management and local knowledge" },
+        { label: "What we bring", fleet: "Full operation", city: "Vehicles, app, brand and support" },
+      ],
+    },
+    whyNow: {
+      title: "Why now?",
+      items: [
+        "100% electric urban mobility, with lower operating costs.",
+        "High demand in mid-sized cities.",
+        "A replicable model, city by city.",
+      ],
+    },
+    closing: {
+      title: "Want to know the details?",
+      copy: "We'll set up a meeting and present the model that best fits your profile.",
+      ctaPrimary: "Let's talk",
+      ctaWhatsapp: "Message us on WhatsApp",
+      whatsappMessage:
+        "Hi, I'd like information about the ways to join (Direct purchase, Fleet Partner or City Partner).",
+    },
+    legal:
+      "The information in this section is general and for information purposes only. It is not a public offering of securities or a promise of returns. The terms of each model are presented individually and are subject to assessment and to the signing of the corresponding agreements.",
+  },
+
+  vehicle: {
+    eyebrow: "THE VEHICLE",
+    title: "Built to work every day.",
+    modelLabel: "MODEL",
+    imageAlt: "EVOTUC City 7500 electric tricycle, SANDI SD7500 model, rear 3/4 view",
+    photoNote: "Manufacturer catalogue photo · EVOTUC units may differ in details",
+    features: ["3 passengers", "Integrated differential axle", "Hydraulic brakes", "IP67 components"],
+    specs: [
+      { label: "Range", value: "221", unit: "km" },
+      { label: "Top speed", value: "72", unit: "km/h" },
+      { label: "Power", value: "7.5", unit: "kW · 72V" },
+      { label: "Capacity", value: "3", unit: "passengers" },
+      { label: "Lithium battery", value: "76.8V / 168", unit: "Ah" },
+      { label: "Max. gradient", value: "≥ 35", unit: "%" },
+      { label: "Brakes", value: "Hydraulic", unit: "20 m" },
+      { label: "Controller", value: "Smart 72V", unit: "IP67" },
+    ],
+    download: "Download spec sheet (PDF)",
+    downloadNote: "Official SANDI manufacturer spec sheet (in Spanish).",
+  },
+
+  cities: {
+    eyebrow: "FOR CITIES AND OPERATORS",
+    title: "The model already works. Bring it to your city.",
+    bodyStart: "In partnership with",
+    bodyOperating: "we already operate in",
+    cities: ["San Francisco (Córdoba)", "Corrientes"],
+    and: "and",
+    bodyEnd:
+      ": real operations proving that electric moves businesses and cities. We've spent 3 years developing the right vehicle for everyday work.",
+    cta: "I want to operate in my city",
+    imageAlt: "EVOTUC electric tricycle carrying passengers in the city",
+    statLabels: ["Vehicles in the EVOTUC fleet", "Daily trips in operation"],
+    pipelineTitle: "Next cities",
+    pipeline: ["Posadas", "Nordelta"],
+    footnote: "Product data for model {model}. Fleet and operation in partnership with {partner}.",
+  },
+
+  proof: {
+    statLabels: ["Electric", "Fuel", "Range", "Top speed"],
+    testimonials: [],
+  },
+
+  faq: {
+    eyebrow: "FREQUENTLY ASKED QUESTIONS",
+    title: "What you need to know.",
+    items: [
+      {
+        q: "How does vehicle registration work?",
+        a: "We help you with the paperwork required by your province or municipality. The vehicle has import and battery certifications (UN38.3).",
+      },
+      {
+        q: "What is the real-world range?",
+        a: "The manufacturer certifies 221 km per charge for the EVOTUC City 7500, with a 76.8 V / 168 Ah lithium battery (approx. 12.9 kWh). In real city use (starts, stops and varying loads) the effective range depends on the operation, but it is sized to cover a full working day on a single charge.",
+      },
+      {
+        q: "How is it charged and how long does it take?",
+        a: "It charges from a standard household outlet, with no special infrastructure, designed for an overnight charge that covers the whole next day. The exact time depends on the vehicle's charger; we confirm it when we quote.",
+      },
+      {
+        q: "What warranty does it have?",
+        a: "The vehicle has UN38.3 battery certification and import certifications. It includes a 12-month commercial warranty, with after-sales service and spare parts in Argentina.",
+      },
+      {
+        q: "Is financing or leasing available?",
+        a: "Three options: direct purchase, leasing (rent-to-own) and fleet terms. With leasing you work with the vehicle while you pay the instalments, until you own it.",
+      },
+      {
+        q: "How long do delivery and import take?",
+        a: "Estimated delivery is 90 days from order confirmation. When we quote, we confirm availability and timing based on stock and configuration.",
+      },
+    ],
+  },
+
+  contact: {
+    eyebrow: "ELECTRIFY YOUR OPERATION",
+    title: "Ready to electrify your operation?",
+    subtitle: "Leave your details and we'll put together a tailored quote. We reply on WhatsApp.",
+    perks: ["No-obligation quote", "Advice based on your use", "Reply on WhatsApp"],
+    required: "required",
+    fields: {
+      name: { label: "Name", placeholder: "Your name" },
+      phone: { label: "WhatsApp", placeholder: "+54 9 ...", hint: "Include country and area code." },
+      city: { label: "City", placeholder: "Your city" },
+      interest: { label: "I'm interested in" },
+      message: { label: "Message (optional)", placeholder: "Tell us what you need" },
+    },
+    interests: {
+      vehiculos: "Buying vehicles",
+      leasing: "Leasing",
+      flota: "Fleet",
+      delivery: "Delivery",
+      operar_ciudad: "Operating a city",
+      fleet: "Fleet Partner",
+      city: "City Partner",
+      indefinido: "Not sure yet",
+    },
+    errors: {
+      name: "Enter your name.",
+      phone: "Enter your WhatsApp number.",
+      phoneInvalid: "Enter a valid number, including the area code.",
+      city: "Enter your city.",
+      summary: "Please check the highlighted fields.",
+    },
+    submit: "Send and get a quote",
+    sending: "Sending…",
+    privacyNote: "By sending you accept our",
+    privacyLink: "privacy policy",
+    success: {
+      title: "Done! We got your enquiry.",
+      body: "We'll get back to you shortly on WhatsApp.",
+      again: "Send another enquiry",
+    },
+    error: {
+      before: "We couldn't send the form.",
+      link: "Message us on WhatsApp",
+      after: "and we'll reply directly.",
+    },
+    whatsappMessage:
+      "Hi {brand}, I'm {name} from {city}. I'm interested in: {interest}. {message}My WhatsApp: {phone}.",
+    whatsappMessageExtra: "Message: {message}. ",
+  },
+
+  footer: {
+    navTitle: "Navigation",
+    contactTitle: "Contact",
+    partnerPrefix: "Partner of",
+    privacy: "Privacy policy",
+    legal:
+      "© {year} {legalName} · CUIT {cuit} — {brand} is a trademark pending registration. All rights reserved.",
+  },
+
+  whatsapp: {
+    floatLabel: "Message us on WhatsApp",
+    floatMessage: "Hi {brand}, I'd like more information about the electric tricycles.",
+  },
+
+  notFound: {
+    title: "We couldn't find this page.",
+    body: "The link may be wrong or the page may no longer exist.",
+    cta: "Back to home",
+  },
+
+  privacy: {
+    eyebrow: "LEGAL",
+    title: "Privacy policy",
+    metaDescription: "How {brand} handles the personal data entered on this website.",
+    updatedLabel: "Last updated:",
+    updated: "December 22, 2026",
+    translationNote:
+      "This is a translation for reference. In case of any difference, the Spanish version prevails.",
+    whoTitle: "Who we are",
+    who: "{brand} is a brand of {legalName}, CUIT (Argentine tax ID) {cuit}, with registered address at {address}. We are responsible for the personal data entered on this website ({domain}).",
+    dataTitle: "What data we collect",
+    dataForm:
+      "When you fill in the contact form: your name, your WhatsApp number, your city, what you're interested in and, if you write one, your message.",
+    dataMessages: "When you write to us on WhatsApp or by email: what you send us and your number or email address.",
+    dataTracking:
+      "When you visit this website: we use {services} to measure visits and the enquiries that come from our ads. These services may store cookies in your browser; you can block them in its settings.",
+    trackingNames: { ga4: "Google Analytics", meta: "the Meta pixel (Facebook and Instagram)", and: " and " },
+    useTitle: "What we use it for",
+    uses: [
+      "To answer your enquiry and prepare a quote.",
+      "To arrange meetings if you're interested in one of our investment models.",
+      "To understand how our customers find us, so we can improve.",
+    ],
+    noSale: "We don't sell or rent your data, and we don't use it for anything other than what this policy says.",
+    shareTitle: "Who we share it with",
+    shareIntro: "Only with the services we need for the website and contact to work:",
+    services: {
+      whatsapp: "WhatsApp (Meta): when you send the form, WhatsApp opens with your message so you can send it to us.",
+      formspree: "Formspree: receives the form and forwards it to us (servers in the United States).",
+      vercel: "Vercel: website hosting (servers in the United States and other countries).",
+      ga4: "Google: visit measurement (Google Analytics).",
+      meta: "Meta: ad measurement (Meta pixel).",
+    },
+    abroad:
+      "Some of these servers are outside Argentina. We may also disclose data if a competent authority requires it by law.",
+    retentionTitle: "How long we keep it",
+    retention:
+      "For as long as we're in touch about your enquiry. If you ask us to delete it, we do so within 30 days, except for data we are legally required to keep.",
+    rightsTitle: "Your rights",
+    rights:
+      "You can ask to access, correct, update or delete your data by writing to {email}. Access is free and can be requested every six months, unless you have a legitimate interest in doing so earlier (Argentine Law 25,326, section 14, subsection 3). We reply within the legal deadlines: 10 calendar days for access and 5 business days to correct or delete.",
+    authority:
+      "The Agency for Access to Public Information, as the supervisory authority of Law No. 25,326, has the power to handle complaints and claims filed by anyone whose rights are affected by non-compliance with the rules on personal data protection.",
+    changesTitle: "Changes to this policy",
+    changes: "If we change it, we update the date above.",
+  },
+};

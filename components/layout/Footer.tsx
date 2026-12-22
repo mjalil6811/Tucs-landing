@@ -1,12 +1,8 @@
 import { brand, whatsappLink } from "@/lib/brand";
-import { navLinks } from "@/lib/content";
+import { homeAnchor, localePath, type Dictionary, type Locale } from "@/lib/i18n";
+import { fill } from "@/lib/i18n/format";
 import Logo from "./Logo";
-import {
-  InstagramIcon,
-  LinkedinIcon,
-  FacebookIcon,
-  WhatsAppIcon,
-} from "@/components/ui/Icons";
+import { InstagramIcon, LinkedinIcon, FacebookIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 const socials = [
   { href: brand.social.instagram, label: "Instagram", Icon: InstagramIcon },
@@ -14,7 +10,8 @@ const socials = [
   { href: brand.social.facebook, label: "Facebook", Icon: FacebookIcon },
 ].filter((s) => s.href);
 
-export default function Footer() {
+export default function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const t = dict.footer;
   const year = new Date().getFullYear();
 
   return (
@@ -24,9 +21,9 @@ export default function Footer() {
           {/* Marca */}
           <div>
             <Logo dark />
-            <p className="mt-4 max-w-xs text-paper/70">{brand.tagline}</p>
+            <p className="mt-4 max-w-xs text-paper/70">{dict.meta.tagline}</p>
             <p className="mt-4 font-mono text-xs text-paper/50">
-              Aliado de{" "}
+              {t.partnerPrefix}{" "}
               <a
                 href={brand.partner.url}
                 target="_blank"
@@ -56,15 +53,13 @@ export default function Footer() {
           </div>
 
           {/* Navegación */}
-          <nav aria-label="Enlaces del pie">
-            <p className="font-mono text-xs uppercase tracking-wider text-paper/50">
-              Navegación
-            </p>
+          <nav aria-label={t.navTitle}>
+            <p className="font-mono text-xs uppercase tracking-wider text-paper/50">{t.navTitle}</p>
             <ul className="mt-4 space-y-2.5">
-              {navLinks.map((link) => (
-                <li key={link.href}>
+              {dict.nav.links.map((link) => (
+                <li key={link.anchor}>
                   <a
-                    href={link.href}
+                    href={homeAnchor(locale, link.anchor)}
                     className="text-paper/80 transition-colors hover:text-volt"
                   >
                     {link.label}
@@ -72,8 +67,11 @@ export default function Footer() {
                 </li>
               ))}
               <li>
-                <a href="/privacidad" className="text-paper/80 transition-colors hover:text-volt">
-                  Política de privacidad
+                <a
+                  href={localePath(locale, "/privacidad")}
+                  className="text-paper/80 transition-colors hover:text-volt"
+                >
+                  {t.privacy}
                 </a>
               </li>
             </ul>
@@ -81,9 +79,7 @@ export default function Footer() {
 
           {/* Contacto */}
           <div>
-            <p className="font-mono text-xs uppercase tracking-wider text-paper/50">
-              Contacto
-            </p>
+            <p className="font-mono text-xs uppercase tracking-wider text-paper/50">{t.contactTitle}</p>
             <ul className="mt-4 space-y-2.5 text-paper/80">
               <li>
                 <a
@@ -97,10 +93,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a
-                  href={`mailto:${brand.email}`}
-                  className="transition-colors hover:text-volt"
-                >
+                <a href={`mailto:${brand.email}`} className="transition-colors hover:text-volt">
                   {brand.email}
                 </a>
               </li>
@@ -111,8 +104,12 @@ export default function Footer() {
 
         <div className="py-6 text-center text-sm text-paper/50">
           <p>
-            © {year} {brand.legalName} · CUIT {brand.cuit} — {brand.name} es marca en trámite de
-            registro. Todos los derechos reservados.
+            {fill(t.legal, {
+              year,
+              legalName: brand.legalName,
+              cuit: brand.cuit,
+              brand: brand.name,
+            })}
           </p>
         </div>
       </div>

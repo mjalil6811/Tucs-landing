@@ -1,16 +1,22 @@
 import { ImageResponse } from "next/og";
 import { brand } from "@/lib/brand";
+import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { fill } from "@/lib/i18n/format";
 
 /*
- * Imagen para compartir en redes (WhatsApp, LinkedIn, Facebook, X).
- * Se genera en el build como PNG de 1200×630: las redes no aceptan SVG.
- * Next la publica en /opengraph-image y la agrega a los meta tags.
+ * Imagen para compartir en redes (WhatsApp, LinkedIn, Facebook, X), una por
+ * idioma. Se genera en el build como PNG de 1200×630: las redes no aceptan SVG.
  */
-export const alt = `${brand.name} · Movilidad eléctrica para pasajeros, delivery y carga`;
+export const alt = `${brand.name} · Electric mobility`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export default function OpengraphImage({ params }: { params: { lang: string } }) {
+  const t = getDictionary(isLocale(params.lang) ? params.lang : "es").meta.og;
   const { primary, primaryBright, volt, ink, paper } = brand.colors;
 
   return new ImageResponse(
@@ -33,11 +39,12 @@ export default function OpengraphImage() {
             {brand.name}
           </div>
           <div style={{ display: "flex", flexDirection: "column", fontSize: 66, fontWeight: 800, lineHeight: 1.08 }}>
-            <span>Movilidad eléctrica para</span>
-            <span>trasladar, repartir y trabajar.</span>
+            {t.lines.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
           </div>
           <div style={{ display: "flex", fontSize: 30, opacity: 0.9 }}>
-            {`Importador oficial · Aliado de ${brand.partner.name} · 100% eléctrico`}
+            {fill(t.footer, { partner: brand.partner.name })}
           </div>
         </div>
       </div>

@@ -3,7 +3,8 @@
  *  EVOTUC · TOKENS DE MARCA (single source of truth)
  * ============================================================================
  *  Cambiá acá el nombre, contacto, colores, redes e IDs de tracking y se
- *  propaga a todo el sitio. NOMBRE DE TRABAJO: EVOTUC (placeholder swappeable).
+ *  propaga a todo el sitio, en todos los idiomas.
+ *  Los textos van en lib/i18n.
  *
  *  - Para cambiar el nombre de la marca: editá `brand.name`.
  *  - Para cambiar la paleta: editá `colors` (también reflejados en
@@ -19,11 +20,7 @@ export const brand = {
   legalName: "GALPEDAL 2000 S.A.S.",
   /** CUIT de la razón social (Resolución IPJ Córdoba). */
   cuit: "30-71905600-4",
-  /** Tagline corto de marca. */
-  tagline: "Movilidad eléctrica que mueve tu negocio sin contaminar.",
-  /** Descripción para SEO / Open Graph. */
-  description:
-    "Importamos y comercializamos vehículos 100% eléctricos para pasajeros, delivery y carga. Cero emisiones, menor costo por kilómetro y un modelo para que el vehículo sea tuyo. Aliado de GOU.",
+  /* Tagline y descripción SEO dependen del idioma: están en lib/i18n (meta). */
 
   /** Dominio canónico para SEO (sin slash final). */
   url: "https://evotuc.com.ar",
