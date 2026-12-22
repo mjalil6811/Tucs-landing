@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
+import { brand } from "@/lib/brand";
 import { navLinks } from "@/lib/content";
 import { trackEvent } from "@/lib/analytics";
 
@@ -32,7 +33,7 @@ export default function Navbar() {
         className="container-evotuc flex h-16 items-center justify-between"
         aria-label="Navegación principal"
       >
-        <a href="#inicio" aria-label={`Inicio · EVOTUC`}>
+        <a href="/#inicio" aria-label={`Inicio · ${brand.name}`}>
           <Logo />
         </a>
 
@@ -51,7 +52,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <a
-            href="#contacto"
+            href="/#contacto"
             onClick={() => trackEvent("cta_cotizar", { location: "navbar" })}
             className="hidden btn-volt px-5 py-2.5 text-sm sm:inline-flex"
           >
@@ -109,7 +110,7 @@ export default function Navbar() {
           ))}
           <li className="px-1 pt-2">
             <a
-              href="#contacto"
+              href="/#contacto"
               onClick={() => {
                 setOpen(false);
                 trackEvent("cta_cotizar", { location: "navbar_mobile" });

@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter, Space_Mono } from "next/font/google";
 import { brand } from "@/lib/brand";
-import Analytics from "@/components/Analytics";
+import Analytics from "@/components/layout/Analytics";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import "./globals.css";
 
 /* ---------------------------------------------------------------------------
@@ -36,10 +39,16 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const defaultTitle = `${brand.name} · Movilidad eléctrica sustentable para personas, paquetes y carga`;
+
+/*
+ * La imagen para redes (Open Graph / Twitter) y el ícono de Apple se generan
+ * desde app/opengraph-image.tsx y app/apple-icon.tsx: Next los agrega solos.
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(brand.url),
   title: {
-    default: `${brand.name} · Movilidad eléctrica sustentable para personas, paquetes y carga`,
+    default: defaultTitle,
     template: `%s · ${brand.name}`,
   },
   description: brand.description,
@@ -61,28 +70,17 @@ export const metadata: Metadata = {
     locale: "es_AR",
     url: brand.url,
     siteName: brand.name,
-    title: `${brand.name} · Movilidad eléctrica sustentable para personas, paquetes y carga`,
+    title: defaultTitle,
     description: brand.description,
-    images: [
-      {
-        url: "/og.svg",
-        width: 1200,
-        height: 630,
-        alt: `${brand.name} — movilidad eléctrica`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${brand.name} · Movilidad eléctrica sustentable para personas, paquetes y carga`,
+    title: defaultTitle,
     description: brand.description,
-    images: ["/og.svg"],
   },
   icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-    ],
-    apple: [{ url: "/favicon.svg" }],
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
   },
   robots: {
     index: true,
@@ -108,7 +106,10 @@ export default function RootLayout({
         >
           Saltar al contenido
         </a>
-        {children}
+        <Navbar />
+        <main id="contenido">{children}</main>
+        <Footer />
+        <WhatsAppButton />
         <Analytics />
       </body>
     </html>

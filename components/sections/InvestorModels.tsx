@@ -5,11 +5,13 @@ import {
   investorSection,
   investorModels,
   type InvestorModel,
+  type Interest,
 } from "@/lib/content";
 import { whatsappLink } from "@/lib/brand";
 import { CheckIcon, BoltIcon, CityIcon, FleetIcon } from "@/components/ui/Icons";
 import Reveal from "@/components/ui/Reveal";
 import { trackEvent } from "@/lib/analytics";
+import { contactHref, goToContact } from "@/lib/contact";
 
 const whyNowIcons = [BoltIcon, CityIcon, FleetIcon];
 
@@ -60,6 +62,13 @@ const cardTheme: Record<InvestorModel["id"], CardTheme> = {
 function ctaEventName(id: InvestorModel["id"]): string {
   return id === "compra" ? "cta_compra_directa_click" : `cta_${id}_partner_click`;
 }
+
+/** Opción del formulario que preselecciona cada modelo. */
+const modelInterest = {
+  compra: "vehiculos",
+  fleet: "fleet",
+  city: "city",
+} as const satisfies Record<InvestorModel["id"], Interest>;
 
 /**
  * Sección "Invertí en movilidad eléctrica" (#invertir). Contenido comercial
@@ -136,8 +145,11 @@ export default function InvestorModels() {
                   </p>
 
                   <a
-                    href={`?interes=${model.id === "compra" ? "vehiculos" : model.id}#contacto`}
-                    onClick={() => trackEvent(ctaEventName(model.id))}
+                    href={contactHref(modelInterest[model.id])}
+                    onClick={(e) => {
+                      trackEvent(ctaEventName(model.id));
+                      goToContact(e, modelInterest[model.id]);
+                    }}
                     className={`mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-2xl px-5 py-3 text-center font-semibold transition-all hover:-translate-y-0.5 ${theme.cta}`}
                   >
                     {model.ctaLabel}

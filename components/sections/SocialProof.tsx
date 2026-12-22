@@ -14,15 +14,7 @@ export default function SocialProof() {
             {socialStats.map((stat) => (
               <div key={stat.label} className="text-center">
                 <p className="font-display text-3xl font-extrabold sm:text-4xl">
-                  {stat.display ? (
-                    stat.display
-                  ) : (
-                    <Counter
-                      to={stat.value}
-                      prefix={stat.prefix}
-                      suffix={stat.suffix}
-                    />
-                  )}
+                  <Counter to={stat.value} suffix={stat.suffix} />
                 </p>
                 <p className="mt-1 text-sm text-paper/80">{stat.label}</p>
               </div>

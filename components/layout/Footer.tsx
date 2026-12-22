@@ -1,6 +1,6 @@
 import { brand, whatsappLink } from "@/lib/brand";
 import { navLinks } from "@/lib/content";
-import Logo from "@/components/Logo";
+import Logo from "./Logo";
 import {
   InstagramIcon,
   LinkedinIcon,
@@ -71,6 +71,11 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href="/privacidad" className="text-paper/80 transition-colors hover:text-volt">
+                  Política de privacidad
+                </a>
+              </li>
             </ul>
           </nav>
 

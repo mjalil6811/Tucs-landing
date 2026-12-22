@@ -80,5 +80,3 @@ export function whatsappLink(message?: string): string {
   const base = `https://wa.me/${brand.whatsapp}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
-
-export type Brand = typeof brand;

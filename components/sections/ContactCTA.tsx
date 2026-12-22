@@ -2,7 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { brand, whatsappLink } from "@/lib/brand";
-import { interestOptions } from "@/lib/content";
+import { interestOptions, type Interest } from "@/lib/content";
+import { INTEREST_EVENT } from "@/lib/contact";
 import { trackEvent } from "@/lib/analytics";
 import Reveal from "@/components/ui/Reveal";
 
@@ -12,18 +13,24 @@ export default function ContactCTA() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [interes, setInteres] = useState<string>(interestOptions[0].value);
+  /** Link de WhatsApp para reintentar si el envío por endpoint falla. */
+  const [fallbackUrl, setFallbackUrl] = useState<string>("");
 
-  // Preselección desde CTA externos, p.ej. ?interes=fleet#contacto.
+  // Preselección desde otros CTA: al cargar (?interes=fleet#contacto) o al
+  // hacer click sin recargar (evento de lib/contact.ts).
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const q = params.get("interes");
-      if (q && interestOptions.some((opt) => opt.value === q)) {
-        setInteres(q);
-      }
-    } catch {
-      // noop: si no hay window/URLSearchParams (SSR), se mantiene el default.
-    }
+    const isValid = (v: string | null): v is Interest =>
+      !!v && interestOptions.some((opt) => opt.value === v);
+
+    const fromUrl = new URLSearchParams(window.location.search).get("interes");
+    if (isValid(fromUrl)) setInteres(fromUrl);
+
+    const onSelect = (e: Event) => {
+      const value = (e as CustomEvent<string>).detail;
+      if (isValid(value)) setInteres(value);
+    };
+    window.addEventListener(INTEREST_EVENT, onSelect);
+    return () => window.removeEventListener(INTEREST_EVENT, onSelect);
   }, []);
 
   function validate(data: Record<string, string>) {
@@ -86,8 +93,9 @@ export default function ContactCTA() {
         form.reset();
       }
     } catch {
-      // Fallback: igual abrimos WhatsApp para no perder el lead.
-      window.open(whatsappLink(msg), "_blank", "noopener,noreferrer");
+      // Después de un await el navegador bloquea window.open: mostramos un
+      // link a WhatsApp para no perder el lead.
+      setFallbackUrl(whatsappLink(msg));
       setStatus("error");
     }
   }
@@ -222,7 +230,16 @@ export default function ContactCTA() {
                 )}
                 {status === "error" && (
                   <p className="text-sm text-muted" role="status">
-                    Abrimos WhatsApp para que nos escribas directo.
+                    No pudimos enviar el formulario.{" "}
+                    <a
+                      href={fallbackUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-primary underline"
+                    >
+                      Escribinos por WhatsApp
+                    </a>{" "}
+                    y te respondemos directo.
                   </p>
                 )}
               </form>

@@ -5,6 +5,7 @@ import { useCases } from "@/lib/content";
 import { useCaseIcons, ArrowIcon } from "@/components/ui/Icons";
 import Reveal from "@/components/ui/Reveal";
 import { trackEvent } from "@/lib/analytics";
+import { contactHref, goToContact } from "@/lib/contact";
 
 export default function UseCases() {
   return (
@@ -46,10 +47,11 @@ export default function UseCases() {
                   </h3>
                   <p className="mt-2 flex-1 text-muted">{uc.copy}</p>
                   <a
-                    href="#contacto"
-                    onClick={() =>
-                      trackEvent("cta_caso_de_uso", { caso: uc.id })
-                    }
+                    href={contactHref(uc.interest)}
+                    onClick={(e) => {
+                      trackEvent("cta_caso_de_uso", { caso: uc.id });
+                      goToContact(e, uc.interest);
+                    }}
                     className="mt-5 inline-flex items-center gap-1.5 font-semibold text-primary transition-colors hover:text-primary-bright"
                   >
                     {uc.cta}

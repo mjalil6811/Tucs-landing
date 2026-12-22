@@ -4,12 +4,46 @@
  * No incluir precios.
  */
 
+/**
+ * Navegación (header desktop, menú mobile y footer).
+ * Los href empiezan con "/" para que funcionen también desde otras páginas
+ * (p. ej. /privacidad): en la home solo hacen scroll, sin recargar.
+ */
 export const navLinks = [
-  { label: "Casos de uso", href: "#casos-de-uso" },
-  { label: "El vehículo", href: "#el-vehiculo" },
-  { label: "Para ciudades", href: "#para-ciudades" },
-  { label: "Contacto", href: "#contacto" },
+  { label: "Casos de uso", href: "/#casos-de-uso" },
+  { label: "El vehículo", href: "/#el-vehiculo" },
+  { label: "Para ciudades", href: "/#para-ciudades" },
+  { label: "Contacto", href: "/#contacto" },
 ] as const;
+
+/* ---------------------------------------------------------------------------
+   Formulario de contacto (#contacto)
+   --------------------------------------------------------------------------- */
+
+/**
+ * Opciones del select "Me interesa". El `value` es el código usado en
+ * analytics y en la preselección desde otros CTA (?interes=<value>#contacto).
+ */
+export const interestOptions = [
+  { value: "vehiculos", label: "Comprar vehículos" },
+  { value: "leasing", label: "Leasing" },
+  { value: "flota", label: "Flota" },
+  { value: "delivery", label: "Delivery" },
+  { value: "operar_ciudad", label: "Operar una ciudad" },
+  { value: "fleet", label: "Fleet Partner" },
+  { value: "city", label: "City Partner" },
+  { value: "indefinido", label: "Todavía no lo sé" },
+] as const;
+
+export type Interest = (typeof interestOptions)[number]["value"];
+
+/* ---------------------------------------------------------------------------
+   Vehículo
+   --------------------------------------------------------------------------- */
+
+export const vehicleModel = "SD7500-KKDZK-1";
+/** Autonomía certificada por el fabricante (km). */
+export const vehicleRangeKm = 221;
 
 export const trustChips = [
   "100% eléctrico",
@@ -23,7 +57,8 @@ export type UseCase = {
   title: string;
   copy: string;
   cta: string;
-  interest: string; // valor para el selector del formulario
+  /** Opción que queda preseleccionada en el formulario al tocar el CTA. */
+  interest: Interest;
   image: string; // ruta en public/ (PNG con fondo transparente)
   alt: string;
 };
@@ -35,7 +70,7 @@ export const useCases: UseCase[] = [
     title: "Pasajeros (B2C)",
     copy: "Sumate como conductor y volvete dueño de tu unidad y de tu tiempo, en alianza con GOU.",
     cta: "Quiero ser dueño",
-    interest: "Comprar",
+    interest: "vehiculos",
     image: "/images/catalogo/evotuc-city.png",
     alt: "Triciclo eléctrico de pasajeros para B2C",
   },
@@ -45,7 +80,7 @@ export const useCases: UseCase[] = [
     title: "Delivery y última milla",
     copy: "Reparto urbano silencioso, económico y sin emisiones. Ideal para comercios, farmacias y apps de envío.",
     cta: "Equipar mi reparto",
-    interest: "Delivery",
+    interest: "delivery",
     image: "/images/catalogo/evotuc-reparto.png",
     alt: "Furgón eléctrico para delivery y última milla",
   },
@@ -55,7 +90,7 @@ export const useCases: UseCase[] = [
     title: "Carga liviana",
     copy: "Mové mercadería por la ciudad sin nafta y sin emisiones. Versiones de carga disponibles.",
     cta: "Ver versión carga",
-    interest: "Comprar",
+    interest: "vehiculos",
     image: "/images/catalogo/evotuc-carga.png",
     alt: "Triciclo eléctrico de carga liviana",
   },
@@ -65,7 +100,7 @@ export const useCases: UseCase[] = [
     title: "Flotas y empresas (B2B)",
     copy: "Equipá tu operación con unidades, repuestos y soporte. Financiación para flotas.",
     cta: "Cotizar flota",
-    interest: "Flota",
+    interest: "flota",
     image: "/images/catalogo/evotuc-flota.png",
     alt: "Flota de vehículos eléctricos EVOTUC",
   },
@@ -75,7 +110,7 @@ export const useCases: UseCase[] = [
     title: "Ciudades y operadores",
     copy: "Abrí una ciudad con un modelo ya probado. Activación en ~90 días.",
     cta: "Operar en mi ciudad",
-    interest: "Operar una ciudad",
+    interest: "operar_ciudad",
     image: "/images/catalogo/evotuc-mini.png",
     alt: "Minicab eléctrico para operación en ciudades",
   },
@@ -85,7 +120,7 @@ export const useCases: UseCase[] = [
     title: "Turismo y paseos",
     copy: "City tours y paseos eléctricos, silenciosos y sin humo. Ideal para municipios, hoteles y operadores turísticos.",
     cta: "Sumar turismo",
-    interest: "Comprar",
+    interest: "vehiculos",
     image: "/images/catalogo/evotuc-paseo.png",
     alt: "Triciclo eléctrico para turismo y paseos",
   },
@@ -93,10 +128,8 @@ export const useCases: UseCase[] = [
 
 export type Spec = { label: string; value: string; unit?: string };
 
-export const vehicleModel = "SD7500-KKDZK-1";
-
 export const vehicleSpecs: Spec[] = [
-  { label: "Autonomía", value: "221", unit: "km" },
+  { label: "Autonomía", value: String(vehicleRangeKm), unit: "km" },
   { label: "Velocidad máx.", value: "72", unit: "km/h" },
   { label: "Potencia", value: "7,5", unit: "kW · 72V" },
   { label: "Capacidad", value: "3", unit: "pasajeros" },
@@ -121,21 +154,13 @@ export const cityStats = [
 
 export const cityPipeline = ["Posadas", "Nordelta"];
 
-export type SocialStat = {
-  value: number;
-  suffix: string;
-  label: string;
-  /** Prefijo opcional antes del número (p. ej. "hasta "). */
-  prefix?: string;
-  /** Si está presente, se muestra este texto en vez del contador animado. */
-  display?: string;
-};
+export type SocialStat = { value: number; suffix: string; label: string };
 
 /** Datos de producto del modelo SD7500-KKDZK-1 (EVOTUC City 7500). */
 export const socialStats: SocialStat[] = [
   { value: 100, suffix: "%", label: "Eléctrico" },
   { value: 0, suffix: " L", label: "De nafta" },
-  { value: 221, suffix: " km", label: "De autonomía" },
+  { value: vehicleRangeKm, suffix: " km", label: "De autonomía" },
   { value: 72, suffix: " km/h", label: "Velocidad máxima" },
 ];
 
@@ -176,24 +201,6 @@ export const faqs: FAQ[] = [
     q: "¿Cuánto demora la entrega e importación?",
     a: "El plazo de entrega estimado es de 90 días desde la confirmación del pedido. Al cotizar te confirmamos disponibilidad y tiempos según stock y configuración.",
   },
-];
-
-export type InterestOption = { value: string; label: string };
-
-/**
- * Opciones del select "Interés" del formulario de contacto (#contacto).
- * El `value` es el código usado en analytics y en el query param de
- * preselección (?interes=<value>#contacto).
- */
-export const interestOptions: InterestOption[] = [
-  { value: "vehiculos", label: "Comprar vehículos" },
-  { value: "leasing", label: "Leasing" },
-  { value: "flota", label: "Flota" },
-  { value: "delivery", label: "Delivery" },
-  { value: "operar_ciudad", label: "Operar una ciudad" },
-  { value: "fleet", label: "Fleet Partner" },
-  { value: "city", label: "City Partner" },
-  { value: "indefinido", label: "Todavía no lo sé" },
 ];
 
 export type InvestorStep = { title: string; copy: string };

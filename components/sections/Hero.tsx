@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { trustChips } from "@/lib/content";
+import { brand } from "@/lib/brand";
+import { trustChips, vehicleModel, vehicleRangeKm } from "@/lib/content";
 import { trackEvent } from "@/lib/analytics";
 
 export default function Hero() {
@@ -25,12 +26,12 @@ export default function Hero() {
           <p className="eyebrow">
             IMPORTADOR OFICIAL · ALIADO DE{" "}
             <a
-              href="https://gou.ar/"
+              href={brand.partner.url}
               target="_blank"
               rel="noopener noreferrer"
               className="underline-offset-2 hover:underline"
             >
-              GOU
+              {brand.partner.name}
             </a>
           </p>
 
@@ -91,9 +92,9 @@ export default function Hero() {
             />
 
             <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between bg-gradient-to-t from-ink/70 to-transparent px-5 py-4 font-mono text-xs text-paper/90">
-              <span>MODELO SD7500-KKDZK-1</span>
+              <span>MODELO {vehicleModel}</span>
               <span className="rounded-full bg-volt px-3 py-1 font-semibold text-ink">
-                221 KM AUTONOMÍA
+                {vehicleRangeKm} KM AUTONOMÍA
               </span>
             </div>
           </motion.div>
