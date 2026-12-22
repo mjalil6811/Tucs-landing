@@ -217,11 +217,13 @@ export const en: Dictionary = {
     photoLabel: "View photo",
     photoNote: "Manufacturer photos · the EVOTUC unit may differ in details",
     cta: "Get a quote:",
+    download: "Download spec sheet (PDF)",
     specsNote: "Manufacturer data (Langfang Sandi). Range varies with load, speed and use.",
     models: [
       {
         id: "city",
         tab: "EVO-Pasajeros",
+        sheet: "/fichas/EVOTUC_EVO-Pasajeros_Spec_sheet.pdf",
         name: "EVO-Pasajeros",
         tagline: "Electric tricycle for 3 passengers. Ideal for urban transport, tourism and city tours.",
         alt: "EVO-Pasajeros electric passenger tricycle, orange",
@@ -240,6 +242,7 @@ export const en: Dictionary = {
       {
         id: "caja",
         tab: "EVO-Cargo",
+        sheet: "/fichas/EVOTUC_EVO-Cargo_Spec_sheet.pdf",
         name: "EVO-Cargo",
         tagline: "Electric cargo tricycle with a 1.70 × 1.20 m open box and up to 600 kg payload.",
         alt: "EVO-Cargo electric cargo tricycle with open box, blue",
@@ -258,6 +261,7 @@ export const en: Dictionary = {
       {
         id: "furgon",
         tab: "EVO-Entregas",
+        sheet: "/fichas/EVOTUC_EVO-Entregas_Spec_sheet.pdf",
         name: "EVO-Entregas",
         tagline: "Closed electric van for deliveries and last mile, with up to 500 kg payload.",
         alt: "EVO-Entregas electric van with closed box, white",

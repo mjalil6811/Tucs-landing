@@ -234,11 +234,13 @@ export const es = {
     photoLabel: "Ver foto",
     photoNote: "Fotos del fabricante · la unidad EVOTUC puede variar en detalles",
     cta: "Cotizar",
+    download: "Descargar ficha (PDF)",
     specsNote: "Datos del fabricante (Langfang Sandi). La autonomía varía según la carga, la velocidad y el uso.",
     models: [
       {
         id: "city",
         tab: "EVO-Pasajeros",
+        sheet: "/fichas/EVOTUC_EVO-Pasajeros_Ficha_tecnica.pdf",
         name: "EVO-Pasajeros",
         tagline: "Triciclo eléctrico para 3 pasajeros. Ideal para transporte urbano, turismo y paseos.",
         alt: "Triciclo eléctrico de pasajeros EVO-Pasajeros, color naranja",
@@ -257,6 +259,7 @@ export const es = {
       {
         id: "caja",
         tab: "EVO-Cargo",
+        sheet: "/fichas/EVOTUC_EVO-Cargo_Ficha_tecnica.pdf",
         name: "EVO-Cargo",
         tagline: "Triciclo eléctrico de carga con caja abierta de 1,70 × 1,20 m y hasta 600 kg de carga útil.",
         alt: "Triciclo eléctrico de carga EVO-Cargo con caja abierta, color azul",
@@ -275,6 +278,7 @@ export const es = {
       {
         id: "furgon",
         tab: "EVO-Entregas",
+        sheet: "/fichas/EVOTUC_EVO-Entregas_Ficha_tecnica.pdf",
         name: "EVO-Entregas",
         tagline: "Furgón eléctrico cerrado para reparto y última milla, con hasta 500 kg de carga útil.",
         alt: "Furgón eléctrico EVO-Entregas con caja cerrada, color blanco",
@@ -293,6 +297,8 @@ export const es = {
     ] as {
       id: VehicleModelId;
       tab: string;
+      /** PDF en public/fichas, generado con estos mismos datos. */
+      sheet: string;
       name: string;
       tagline: string;
       alt: string;

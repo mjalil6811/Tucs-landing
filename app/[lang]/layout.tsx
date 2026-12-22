@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Bricolage_Grotesque, Inter, Space_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { brand } from "@/lib/brand";
 import {
   getDictionary,
@@ -20,29 +20,33 @@ import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import "../globals.css";
 
 /* ---------------------------------------------------------------------------
-   FUENTES self-hosted vía next/font (se descargan en build, sin requests a
-   Google en runtime). Display: Bricolage Grotesque · Texto: Inter · Mono:
-   Space Mono (eyebrows, datos y specs).
+   FUENTES self-hosted desde app/fonts (subset latin de Google Fonts, licencia
+   OFL). Están en el repo para que el build no dependa de Google Fonts.
+   Display: Bricolage Grotesque · Texto: Inter · Mono: Space Mono (eyebrows,
+   datos y specs). Bricolage e Inter son variables: un archivo, varios pesos.
    --------------------------------------------------------------------------- */
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["700", "800"],
+const display = localFont({
+  src: [{ path: "../fonts/bricolage-grotesque-latin.woff2", weight: "700 800", style: "normal" }],
   variable: "--font-display",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const sans = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const sans = localFont({
+  src: [{ path: "../fonts/inter-latin.woff2", weight: "400 600", style: "normal" }],
   variable: "--font-sans",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const mono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const mono = localFont({
+  src: [
+    { path: "../fonts/space-mono-400-latin.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/space-mono-700-latin.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-mono",
   display: "swap",
+  fallback: ["ui-monospace", "monospace"],
 });
 
 type Params = { params: { lang: string } };
